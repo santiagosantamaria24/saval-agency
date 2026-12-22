@@ -3,315 +3,456 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Saval Agency · Lives en TikTok, cuentas sin restricciones y asesorías</title>
-<meta name="description" content="Saval Agency te ayuda a vender en lives de TikTok, a resolver restricciones de cuenta y a crecer con planes, asesorías, guías y cursos. Pagos desde Colombia y desde cualquier país.">
+<title>Saval Agency · Tu negocio vendiendo con IA y TikTok Live</title>
+<meta name="claude:search" content="Página web de Saval Agency, una agencia que enseña a negocios a vender con inteligencia artificial y TikTok Live. Muestra cuatro planes con precios, una asesoría, una tabla comparativa, guías descargables, cursos y botones de pago. Diseño verde lima y negro con animaciones y un live de TikTok simulado.">
+<meta name="description" content="Saval Agency te enseña a usar la IA para crear mejor contenido y a transmitir en TikTok Live sin miedo a las restricciones. 4 planes, asesorías, guías y cursos.">
 <meta name="theme-color" content="#C8F031">
-<meta property="og:title" content="Saval Agency · Lives que venden en TikTok">
-<meta property="og:description" content="Planes, asesorías, guías y cursos para vender en vivo y mantener tu cuenta sana.">
+<meta property="og:title" content="Saval Agency · Tu negocio vendiendo con IA y TikTok Live">
+<meta property="og:description" content="Planes, asesorías, guías y cursos para vender con IA y en vivo en TikTok.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C8F031'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-family='Arial Black,Arial' font-weight='900' font-size='44' fill='%230F0F0F'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{
-  --black:#0F0F0F; --ink-2:#1A1A1A; --bone:#F3F1EC; --bone-2:#E4E1DA; --lime:#C8F031; --lime-2:#D7F75E;
-  --asphalt:#5E5E5E; --muted-dark:#A3A39B; --live:#FF3B5C;
+  color-scheme:light;
+  --black:#0F0F0F; --ink-2:#1A1A1A; --ink-3:#242424; --bone:#F3F1EC; --bone-2:#E4E1DA; --white:#fff;
+  --lime:#C8F031; --lime-2:#D7F75E; --olive:#33420C; --moss:#7E9E1C;
+  --asphalt:#5E5E5E; --muted:#A3A39B; --live:#FF3B5C;
   --display:"Archivo","Arial Black",system-ui,sans-serif;
   --text:"Inter",system-ui,sans-serif;
-  --m:clamp(16px,2vw,28px);
-  --gap:clamp(12px,1.6vw,24px);
-  --t-xxl:clamp(64px,9.6vw,164px);
-  --t-xl:clamp(46px,6.6vw,112px);
-  --t-l:clamp(30px,3.6vw,56px);
-  --t-m:clamp(17px,1.3vw,20px);
-  --t-s:15px;
-  --ease-out:cubic-bezier(.22,1,.36,1);
+  --m:clamp(16px,2.2vw,32px);
+  --gap:clamp(10px,1.4vw,20px);
+  --t-xxl:clamp(56px,8.6vw,148px);
+  --t-xl:clamp(44px,6.2vw,104px);
+  --t-l:clamp(28px,3.2vw,50px);
+  --t-m:clamp(16px,1.25vw,19px);
+  --t-s:14px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --spring:cubic-bezier(.34,1.56,.64,1);
 }
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--bone);color:var(--black);font-family:var(--text);font-size:var(--t-m);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bone);color:var(--black);font-family:var(--text);font-size:var(--t-m);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
 h1,h2,h3,p{margin:0}
 ul{margin:0;padding:0;list-style:none}
 .display{font-family:var(--display);font-weight:900;font-stretch:112%;text-transform:uppercase;letter-spacing:-0.03em;line-height:.88}
+.hl{background:var(--lime);color:var(--black);padding:0 .08em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 :focus-visible{outline:3px solid var(--lime);outline-offset:3px}
 .on-lime :focus-visible{outline-color:var(--black)}
 ::selection{background:var(--lime);color:var(--black)}
 .wrap{padding-inline:var(--m)}
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
-.kicker{font-weight:700;font-size:var(--t-s);letter-spacing:.02em;text-transform:uppercase}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 28px;border:0;border-radius:0;font:700 17px/1 var(--text);text-decoration:none;cursor:pointer;transition:transform .18s var(--ease-out),background-color .18s,color .18s;-webkit-tap-highlight-color:transparent}
-.btn:active{transform:scale(.97)}
-.btn-lime{background:var(--lime);color:var(--black)}
-.btn-lime:hover{background:var(--lime-2)}
-.btn-black{background:var(--black);color:var(--bone)}
-.btn-black:hover{background:#2A2A2A}
-.btn-line{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
-.btn-line:hover{background:rgba(127,127,127,.12)}
-.btn-sm{min-height:46px;padding:0 20px;font-size:15px}
-.btn .arrow{transition:transform .2s var(--ease-out)}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 26px;border:0;border-radius:999px;font:700 16px/1 var(--text);text-decoration:none;cursor:pointer;overflow:hidden;isolation:isolate;transition:transform .25s var(--spring),background-color .2s,color .2s;-webkit-tap-highlight-color:transparent}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fill,rgba(255,255,255,.25));transform:translateY(101%);transition:transform .35s var(--ease)}
+.btn:hover::before{transform:none}
+.btn:active{transform:scale(.96)}
+.btn-lime{background:var(--lime);color:var(--black);--fill:var(--lime-2)}
+.btn-black{background:var(--black);color:var(--bone);--fill:#333}
+.btn-line{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor;--fill:rgba(127,127,127,.18)}
+.btn-sm{min-height:44px;padding:0 18px;font-size:14px}
+.btn .arrow{transition:transform .25s var(--ease)}
 .btn:hover .arrow{transform:translateX(4px)}
 
-/* ---------- nav ---------- */
-.nav{position:absolute;inset:0 0 auto 0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px var(--m)}
-.mark{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--black)}
-.mark .iso{width:36px;height:36px;background:var(--black);color:var(--lime);display:grid;place-items:center;font:900 24px/1 var(--display);font-stretch:125%;border-radius:8px}
-.mark .word{font:900 22px/1 var(--display);font-stretch:125%;letter-spacing:-0.01em}
-.nav ul{display:flex;gap:26px;font-weight:600;font-size:var(--t-s)}
-.nav ul a{text-decoration:none;padding:12px 0;position:relative}
-.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease-out)}
-.nav ul a:hover::after{transform:scaleX(1)}
-.nav-right{display:flex;align-items:center;gap:12px}
-.cur{display:flex;background:rgba(15,15,15,.1);padding:3px}
-.cur button{all:unset;cursor:pointer;min-width:52px;min-height:40px;display:grid;place-items:center;font:700 14px/1 var(--text);color:var(--black)}
-.cur button[aria-pressed="true"]{background:var(--black);color:var(--lime)}
-.cur button:focus-visible{outline:3px solid var(--black);outline-offset:1px}
+/* ---------- top bar ---------- */
+.progress{position:fixed;inset:0 0 auto 0;height:3px;z-index:30;background:var(--lime);transform-origin:left;transform:scaleX(0)}
+.nav{position:fixed;inset:12px var(--m) auto var(--m);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 16px;border-radius:999px;color:var(--bone);transition:background-color .3s,box-shadow .3s,transform .4s var(--ease)}
+.nav.solid{background:rgba(15,15,15,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
+.nav.hide{transform:translateY(-130%)}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none}
+.mark .iso{width:34px;height:34px;background:var(--lime);color:var(--black);display:grid;place-items:center;font:900 22px/1 var(--display);font-stretch:125%;border-radius:9px}
+.mark .word{font:900 20px/1 var(--display);font-stretch:125%;letter-spacing:-0.01em}
+.nav ul{display:flex;gap:4px;font-weight:600;font-size:var(--t-s)}
+.nav ul a{text-decoration:none;padding:10px 14px;border-radius:999px;transition:background-color .2s}
+.nav ul a:hover{background:rgba(255,255,255,.12)}
+.nav-right{display:flex;align-items:center;gap:8px}
+.cur{display:flex;background:rgba(255,255,255,.12);padding:3px;border-radius:999px}
+.cur button{all:unset;cursor:pointer;min-width:50px;min-height:38px;display:grid;place-items:center;font:700 13px/1 var(--text);border-radius:999px;transition:background-color .2s,color .2s}
+.cur button[aria-pressed="true"]{background:var(--lime);color:var(--black)}
+.cur button:focus-visible{outline:3px solid var(--lime);outline-offset:1px}
 
 /* ---------- hero ---------- */
-.hero{position:relative;min-height:100svh;background:var(--lime);display:grid;grid-template-rows:1fr auto;overflow:hidden}
-.hero-field{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:center;padding:120px var(--m) 48px}
-.hero h1{grid-column:1 / 9;font-size:var(--t-xxl);line-height:.84}
-.hero h1 span{display:block}
-.hero .sub{grid-column:1 / 8;margin-top:28px;font-size:clamp(18px,1.6vw,24px);max-width:34ch;font-weight:500}
-.hero-copy{grid-column:1 / 9;display:flex;flex-direction:column}
-.phone-wrap{grid-column:9 / 13;justify-self:center;position:relative}
-.phone{position:relative;width:min(300px,24vw);aspect-ratio:9/18.5;background:#151515;border-radius:36px;padding:10px;transform:rotate(4deg);box-shadow:0 30px 60px -20px rgba(15,15,15,.55)}
-.screen{position:relative;height:100%;border-radius:28px;overflow:hidden;background:
+.hero{position:relative;min-height:100svh;background:var(--black);color:var(--bone);display:grid;grid-template-rows:1fr auto;overflow:hidden}
+.glow{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none}
+.glow.g1{width:46vw;aspect-ratio:1;background:var(--lime);right:-8vw;top:-10vw;opacity:.26;animation:drift 14s ease-in-out infinite alternate}
+.glow.g2{width:30vw;aspect-ratio:1;background:var(--moss);left:-10vw;bottom:-8vw;opacity:.35;animation:drift 18s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(-6vw,6vw) scale(1.15)}}
+.grain{position:absolute;inset:0;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero-field{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--gap);align-items:center;padding:120px var(--m) 64px}
+.hero .pill{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;padding:8px 14px 8px 8px;border-radius:999px;background:rgba(255,255,255,.08);font-size:var(--t-s);font-weight:600;margin-bottom:28px}
+.hero .pill b{background:var(--live);color:#fff;padding:4px 8px;border-radius:999px;font-size:12px;letter-spacing:.04em;display:inline-flex;align-items:center;gap:6px}
+.hero .pill b::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.2}}
+.hero-copy{display:flex;flex-direction:column}
+.hero h1{font-size:clamp(48px,6.9vw,124px);line-height:.86}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.05em}
+.hero h1 .line > span{display:inline-block}
+.rot{position:relative;display:inline-grid !important;color:var(--lime)}
+.rot span{grid-area:1/1;transition:transform .6s var(--ease),opacity .4s;white-space:nowrap}
+.rot span:not(.on){transform:translateY(100%);opacity:0}
+.rot span.out{transform:translateY(-100%);opacity:0}
+.hero .sub{margin-top:28px;font-size:clamp(17px,1.5vw,22px);max-width:40ch;color:#D6D4CE}
+.hero-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}
+.stats{display:flex;gap:clamp(20px,3vw,48px);margin-top:44px;flex-wrap:wrap}
+.stats div{display:grid;max-width:16ch}
+.stats b{font:900 clamp(30px,3vw,46px)/1 var(--display);color:var(--lime);letter-spacing:-0.02em}
+.stats span{font-size:var(--t-s);color:var(--muted)}
+
+.stage{position:relative;justify-self:center;width:min(320px,100%)}
+.phone{position:relative;width:100%;aspect-ratio:9/18.5;background:#1d1d1d;border-radius:40px;padding:10px;box-shadow:0 40px 80px -24px rgba(0,0,0,.8),inset 0 0 0 1px #333;transform:rotate(3deg)}
+.screen{position:relative;height:100%;border-radius:31px;overflow:hidden;background:
   radial-gradient(120% 70% at 30% 20%,#4b5a1a 0%,transparent 60%),
   radial-gradient(90% 60% at 80% 70%,#2a2f12 0%,transparent 70%),
   linear-gradient(180deg,#22261a,#0d0e0a);color:#fff;font-size:12px}
+.screen .person{position:absolute;left:50%;top:20%;width:60%;aspect-ratio:1/1.25;translate:-50% 0;background:radial-gradient(34% 28% at 50% 28%,#cfa57f 0 98%,transparent 100%),radial-gradient(70% 46% at 50% 100%,#C8F031 0 98%,transparent 100%);opacity:.85;animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{50%{transform:translateY(-4px) scale(1.01)}}
 .screen .top{position:absolute;top:14px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center}
 .who-pill{display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.35);padding:4px 10px 4px 4px;border-radius:99px;font-weight:600}
 .who-pill i{width:22px;height:22px;border-radius:50%;background:var(--lime);display:grid;place-items:center;color:#111;font:900 12px/1 var(--display);font-style:normal}
 .live-tag{background:var(--live);font-weight:800;padding:3px 7px;border-radius:4px;letter-spacing:.04em}
 .viewers{background:rgba(0,0,0,.35);padding:3px 8px;border-radius:99px;font-weight:600;margin-left:6px}
-.comments{position:absolute;left:12px;right:60px;bottom:118px;height:150px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;-webkit-mask:linear-gradient(transparent,#000 40%)}
-.cmt{background:rgba(0,0,0,.32);padding:5px 9px;border-radius:12px;align-self:flex-start;max-width:100%;line-height:1.3}
+.comments{position:absolute;left:12px;right:60px;bottom:118px;height:150px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;-webkit-mask:linear-gradient(transparent,#000 40%);mask:linear-gradient(transparent,#000 40%)}
+.cmt{background:rgba(0,0,0,.45);padding:5px 9px;border-radius:12px;align-self:flex-start;max-width:100%;line-height:1.3}
 .cmt b{color:var(--lime);font-weight:700;margin-right:4px}
-.cmt.new{animation:cin .45s var(--ease-out)}
+.cmt.new{animation:cin .45s var(--ease)}
 @keyframes cin{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
 .pinned{position:absolute;left:12px;right:12px;bottom:56px;background:#fff;color:#111;border-radius:12px;padding:8px;display:flex;align-items:center;gap:8px}
-.pinned .thumb{width:40px;height:40px;border-radius:8px;background:var(--lime);display:grid;place-items:center;font:900 14px/1 var(--display)}
-.pinned .pt{flex:1;line-height:1.25}
-.pinned .pt b{display:block;font-size:12px}
-.pinned .pt span{font-size:11px;color:#555}
-.pinned .buy{background:var(--live);color:#fff;font-weight:800;padding:7px 10px;border-radius:8px;font-size:11px}
+.pinned .thumb{width:36px;height:36px;border-radius:8px;background:var(--lime);display:grid;place-items:center;font:900 14px/1 var(--display);flex:none}
+.pinned .pt{flex:1;line-height:1.25;overflow:hidden}
+.pinned .pt b,.pinned .pt span{overflow:hidden;text-overflow:ellipsis}
+.pinned .pt b{display:block;font-size:12px;white-space:nowrap}
+.pinned .pt span{font-size:11px;color:#555;white-space:nowrap}
+.pinned .buy{background:var(--live);color:#fff;font-weight:800;padding:7px 10px;border-radius:8px;font-size:11px;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
 .screen .bar{position:absolute;left:12px;right:12px;bottom:14px;height:32px;border-radius:99px;background:rgba(255,255,255,.14);display:flex;align-items:center;padding:0 12px;color:rgba(255,255,255,.7)}
-.hearts{position:absolute;right:12px;bottom:130px;width:36px;height:200px;pointer-events:none}
-.heart{position:absolute;bottom:0;left:8px;font-size:18px;animation:float 2.4s var(--ease-out) forwards}
-@keyframes float{to{transform:translate(var(--x,0),-190px) scale(1.3);opacity:0}}
-.sold{position:absolute;left:-28%;top:18%;background:var(--black);color:var(--bone);padding:14px 16px;transform:rotate(-5deg);font-size:14px;line-height:1.3;width:180px}
-.sold b{display:block;font:900 30px/1 var(--display);font-stretch:112%;color:var(--lime)}
-.hero-band{background:var(--black);color:var(--bone);display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px var(--m)}
-.hero-band p{max-width:58ch;font-size:var(--t-m);line-height:1.45}
-.hero-band .acts{display:flex;gap:10px;flex:none}
+.hearts{position:absolute;right:12px;bottom:130px;width:36px;height:220px;pointer-events:none}
+.heart{position:absolute;bottom:0;left:8px;font-size:18px;animation:float 2.4s var(--ease) forwards}
+@keyframes float{to{transform:translate(var(--x,0),-200px) scale(1.3);opacity:0}}
+.chip{position:absolute;background:var(--bone);color:var(--black);border-radius:16px;padding:12px 14px;font-size:13px;line-height:1.3;box-shadow:0 20px 40px -16px rgba(0,0,0,.6);animation:bob 5s ease-in-out infinite}
+.chip b{display:block;font:900 26px/1 var(--display);font-stretch:112%;letter-spacing:-0.02em}
+.chip.c-sold{left:-30%;top:12%;background:var(--lime)}
+.chip.c-ai{right:-20%;top:50%;animation-delay:-2.5s;width:160px}
+.chip.c-ai .meter{height:6px;background:var(--bone-2);border-radius:99px;margin-top:8px;overflow:hidden}
+.chip.c-ai .meter i{display:block;height:100%;width:84%;background:var(--black);border-radius:99px;transform-origin:left;animation:fill 3s var(--ease) infinite}
+@keyframes fill{0%{transform:scaleX(.2)}60%,100%{transform:scaleX(1)}}
+@keyframes bob{50%{transform:translateY(-10px)}}
 
-/* ---------- what we solve ---------- */
-.solve{background:var(--black);color:var(--bone);padding:clamp(96px,11vw,180px) 0 clamp(64px,7vw,120px)}
-.solve > h2{font-size:var(--t-xl);padding-inline:var(--m);margin-bottom:clamp(56px,6vw,96px)}
-.solve > h2 span{display:block}
-.solve > h2 .dim{color:var(--muted-dark)}
-.row{align-items:start;padding:clamp(36px,4vw,60px) var(--m);border-top:1px solid #2A2A2A}
-.row .num{grid-column:1 / 2;font:900 var(--t-m)/1 var(--display);color:var(--muted-dark);padding-top:8px}
-.row h3{grid-column:2 / 6;font:900 var(--t-l)/.95 var(--display);font-stretch:112%;text-transform:uppercase;letter-spacing:-0.02em;color:var(--lime)}
-.row .txt{grid-column:7 / 13;display:grid;gap:18px}
-.row .txt p{max-width:56ch}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips li{background:#232323;padding:8px 14px;font-size:var(--t-s);font-weight:600;color:#E4E2DC}
+.marquee{position:relative;background:var(--lime);color:var(--black);overflow:hidden;padding:18px 0;transform:rotate(-1.5deg);margin:0 -2vw -10px;z-index:2}
+.marquee .track{display:flex;width:max-content;animation:mq 30s linear infinite}
+.marquee span{font:900 clamp(22px,2.4vw,36px)/1 var(--display);font-stretch:112%;text-transform:uppercase;letter-spacing:-0.02em;padding-right:28px;white-space:nowrap;display:flex;align-items:center;gap:28px}
+.marquee span::after{content:"";width:14px;height:14px;background:var(--black);border-radius:50%}
+@keyframes mq{to{transform:translateX(-50%)}}
 
 /* ---------- section heads ---------- */
-.sec{padding:clamp(80px,9vw,150px) 0}
-.sec-head{align-items:end;row-gap:18px;margin-bottom:clamp(36px,4vw,64px)}
-.sec-head .kicker{grid-column:1 / -1}
-.sec-head h2{grid-column:1 / 8;font-size:var(--t-xl)}
-.sec-head p{grid-column:8 / 13;max-width:44ch}
+.sec{padding:clamp(88px,10vw,160px) 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px var(--gap);align-items:end;margin-bottom:clamp(36px,4vw,64px)}
+.kicker{grid-column:1/-1;font-weight:700;font-size:var(--t-s);display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:28px;height:3px;background:currentColor}
+.sec-head h2{font-size:var(--t-xl)}
+.sec-head p{max-width:44ch}
 
-/* ---------- asesorías ---------- */
-.ases{background:var(--bone)}
-.ases-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-inline:var(--m)}
-.ase{background:#fff;padding:32px 28px;display:flex;flex-direction:column;gap:16px;min-height:420px}
-.ase .tag{align-self:flex-start;font-size:13px;font-weight:700;padding:6px 10px;background:var(--bone-2)}
-.ase h3{font:900 clamp(26px,2.3vw,36px)/.98 var(--display);font-stretch:112%;text-transform:uppercase;letter-spacing:-0.02em}
-.ase p{font-size:16px;color:#2E2E2E}
-.ase ul{display:grid;gap:6px;font-size:15px}
-.ase li{padding-left:22px;position:relative}
-.ase li::before{content:"";position:absolute;left:0;top:.62em;width:12px;height:3px;background:var(--black)}
-.foot-row{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:12px}
-.amount{font:900 clamp(32px,2.8vw,44px)/.9 var(--display);letter-spacing:-0.03em;white-space:nowrap}
-.amount small{display:block;font:600 13px/1.3 var(--text);letter-spacing:0;color:var(--asphalt);margin-top:6px}
+/* ---------- qué hacemos (bento) ---------- */
+.what{background:var(--bone);padding-top:clamp(120px,12vw,190px)}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--gap);margin-inline:var(--m)}
+.tile{position:relative;border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:14px;overflow:hidden;min-height:340px}
+.tile h3{font:900 clamp(26px,2.4vw,40px)/.95 var(--display);font-stretch:112%;text-transform:uppercase;letter-spacing:-0.02em}
+.tile p{max-width:40ch;font-size:16px}
+.tile .demo{margin-top:auto}
+.t1{grid-column:span 3;background:var(--black);color:var(--bone)}
+.t2{grid-column:span 3;background:var(--lime)}
+.t3{grid-column:span 4;background:var(--white)}
+.t4{grid-column:span 2;background:var(--olive);color:var(--bone)}
+.t5{grid-column:span 6;background:var(--black);color:var(--bone);min-height:0;flex-direction:row;align-items:center;gap:28px}
+.t5 b{font:900 clamp(80px,9vw,150px)/.8 var(--display);color:var(--lime)}
+.t5 p{font-size:var(--t-m);max-width:60ch}
+.t1 p,.t4 p{color:#D6D4CE}
+.tl{display:grid;gap:8px}
+.tl .row{display:flex;gap:4px;height:34px}
+.tl .row i{flex:var(--f,1);border-radius:8px;background:#2f2f2f;transition:flex 1s var(--ease) .3s,background-color .6s .3s,margin .6s}
+.tl .row i.k{background:var(--lime)}
+.tile.in .tl .row i.cut{flex:0.0001;background:var(--live);margin-inline:-2px}
+.tl .lbl{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.tl .lbl b{color:var(--lime)}
+.score{display:flex;align-items:flex-end;gap:18px}
+.ring{width:110px;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--black) calc(var(--p,0)*1%),rgba(15,15,15,.14) 0);display:grid;place-items:center;flex:none}
+.ring::before{content:"";grid-area:1/1;width:78%;aspect-ratio:1;border-radius:50%;background:var(--lime)}
+.ring b{grid-area:1/1;position:relative;font:900 30px/1 var(--display)}
+.score ul{display:grid;gap:6px;font-size:14px;font-weight:600}
+.score li{display:flex;gap:8px;align-items:center;opacity:0;transform:translateX(-8px);transition:.5s var(--ease)}
+.tile.in .score li{opacity:1;transform:none}
+.tile.in .score li:nth-child(2){transition-delay:.3s}.tile.in .score li:nth-child(3){transition-delay:.6s}
+.score li i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;background:var(--black);color:var(--lime);flex:none}
+.score li.bad i{background:var(--live);color:#fff}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lv div{background:var(--bone);border-radius:18px;padding:16px}
+.lv b{display:block;font:900 clamp(24px,2.6vw,40px)/1 var(--display);letter-spacing:-0.02em}
+.lv span{font-size:13px;color:var(--asphalt)}
+.lv div:first-child{background:var(--live);color:#fff}.lv div:first-child span{color:rgba(255,255,255,.85)}
+.ck{display:grid;gap:8px;font-size:14px}
+.ck li{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.08);padding:10px 12px;border-radius:12px}
+.ck li i{width:22px;height:22px;border-radius:6px;box-shadow:inset 0 0 0 2px var(--lime);display:grid;place-items:center;font-style:normal;color:transparent;font-size:13px;font-weight:900;transition:background-color .3s,color .3s}
+.tile.in .ck li i{background:var(--lime);color:var(--black)}
+.tile.in .ck li:nth-child(2) i{transition-delay:.4s}.tile.in .ck li:nth-child(3) i{transition-delay:.8s}
 
 /* ---------- planes ---------- */
-.plans{background:var(--bone-2)}
-.plan-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-inline:var(--m)}
-.plan{padding:36px 28px;display:flex;flex-direction:column;gap:18px;background:var(--bone);min-height:600px}
+.plans{background:var(--black);color:var(--bone)}
+.plans .sec-head p{color:#D6D4CE}
+.picker{margin:0 var(--m) 28px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.picker > span{font-weight:700;margin-right:6px}
+.picker button{all:unset;cursor:pointer;min-height:44px;padding:0 18px;border-radius:999px;background:var(--ink-3);font-weight:600;font-size:15px;display:inline-flex;align-items:center;transition:background-color .2s,color .2s,transform .25s var(--spring)}
+.picker button:hover{background:#333}
+.picker button:active{transform:scale(.95)}
+.picker button[aria-pressed="true"]{background:var(--lime);color:var(--black)}
+.picker button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.live-plan{margin:0 var(--m) var(--gap);border-radius:28px;background:var(--ink-2);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:24px;align-items:center;padding:28px;border:2px dashed #3a3a3a}
+.tag{align-self:flex-start;justify-self:start;font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px;background:var(--lime);color:var(--black);letter-spacing:.02em}
+.live-plan h3{font:900 clamp(32px,3vw,52px)/.9 var(--display);font-stretch:112%;text-transform:uppercase;letter-spacing:-0.03em;margin-top:12px}
+.live-plan ul{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px}
+.live-plan .foot-row{flex-direction:column;align-items:stretch;margin:0;padding:0}
+.plan-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-inline:var(--m)}
+.plan{position:relative;border-radius:28px;padding:30px 26px;display:flex;flex-direction:column;gap:16px;background:var(--bone);color:var(--black);outline:3px solid transparent;outline-offset:6px}
 .plan.feat{background:var(--lime)}
-.plan.dark{background:var(--black);color:var(--bone)}
-.plan.dark .amount small{color:var(--muted-dark)}
-.plan.dark li::before{background:var(--lime)}
-.plan .badge{align-self:flex-start;background:var(--black);color:var(--lime);font-size:13px;font-weight:700;padding:6px 10px}
-.plan h3{font:900 clamp(36px,3.6vw,60px)/.9 var(--display);font-stretch:112%;text-transform:uppercase;letter-spacing:-0.03em}
-.plan .for{font-weight:500;max-width:32ch}
-.plan ul{display:grid;gap:8px;font-size:16px}
-.plan li{padding-left:22px;position:relative}
-.plan li::before{content:"";position:absolute;left:0;top:.62em;width:12px;height:3px;background:var(--black)}
-.plan .amount{font-size:clamp(40px,3.8vw,64px)}
+.plan.dark{background:var(--ink-3);color:var(--bone)}
+.plan .tag{background:var(--black);color:var(--lime)}
+.plan.dark .tag{background:var(--lime);color:var(--black)}
+.plan h3{font:900 clamp(34px,3.2vw,54px)/.9 var(--display);font-stretch:112%;text-transform:uppercase;letter-spacing:-0.03em}
+.plan .for{font-weight:500;max-width:34ch;font-size:16px}
+.plan.dark .for{color:#D6D4CE}
+.plan ul,.live-plan ul{font-size:15px}
+.plan ul{display:grid;gap:9px}
+.plan li,.live-plan li{padding-left:28px;position:relative}
+.plan li::before,.live-plan li::before{content:"✓";position:absolute;left:0;top:1px;width:19px;height:19px;border-radius:50%;background:var(--black);color:var(--lime);font-size:11px;font-weight:900;display:grid;place-items:center}
+.plan.dark li::before,.live-plan li::before{background:var(--lime);color:var(--black)}
+.plan .mode{display:flex;gap:6px;flex-wrap:wrap}
+.plan .mode span{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(15,15,15,.08)}
+.plan.dark .mode span{background:rgba(255,255,255,.1)}
+.foot-row{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:14px}
+.amount{font:900 clamp(34px,3vw,50px)/.9 var(--display);letter-spacing:-0.03em;white-space:nowrap}
+.amount small{display:block;font:600 13px/1.3 var(--text);letter-spacing:0;opacity:.7;margin-top:6px;white-space:normal}
 .plan .foot-row .btn{flex:1 1 auto}
+.plan,.live-plan{transition:transform .45s var(--ease),opacity .35s,outline-color .3s,border-color .3s,background-color .3s}
+.plan.match{outline-color:var(--lime);transform:translateY(-8px)}
+.plan.feat.match{outline-color:var(--bone)}
+.live-plan.match{border-color:var(--lime);background:#20250f}
+.dim-o{opacity:.4}
+
+.compare{margin:clamp(56px,6vw,96px) var(--m) 0}
+.compare h3{font:900 var(--t-l)/.95 var(--display);font-stretch:112%;text-transform:uppercase;letter-spacing:-0.02em;margin-bottom:24px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:22px}
+table{width:100%;border-collapse:collapse;min-width:640px;background:var(--ink-2);font-size:15px}
+th,td{padding:14px 16px;text-align:center;border-bottom:1px solid #2c2c2c}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--ink-2);z-index:1;min-width:190px}
+thead th{font:900 16px/1.1 var(--display);font-stretch:112%;text-transform:uppercase;padding-top:20px}
+thead th small{display:block;font:600 12px/1.4 var(--text);color:var(--muted);text-transform:none;margin-top:4px}
+thead th.f{color:var(--lime)}
+tbody tr:hover > *{background:#202020}
+.yes{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--lime);color:var(--black);font-weight:900;font-size:13px;transform:scale(0);transition:transform .45s var(--spring)}
+.compare.in .yes{transform:scale(1)}
+.no{color:#555}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-top:var(--gap)}
+.notes div{background:var(--ink-2);border-radius:22px;padding:24px}
+.notes b{display:block;font:900 20px/1.1 var(--display);font-stretch:112%;text-transform:uppercase;margin-bottom:8px;color:var(--lime)}
+.notes p{font-size:15px;color:#D6D4CE}
+
+/* ---------- asesoría ---------- */
+.ase{background:var(--lime)}
+.ase-card{margin-inline:var(--m);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center}
+.ase-l{display:flex;flex-direction:column;gap:22px}
+.ase-l h2{font-size:var(--t-xl)}
+.ase-l p{max-width:46ch;font-size:clamp(17px,1.4vw,21px)}
+.ase-l ul{display:flex;flex-wrap:wrap;gap:8px}
+.ase-l li{background:rgba(15,15,15,.08);padding:10px 16px;border-radius:999px;font-weight:600;font-size:15px}
+.ase-r{background:var(--black);color:var(--bone);border-radius:32px;padding:32px;display:flex;flex-direction:column;gap:22px;transform:rotate(1.5deg);transition:transform .5s var(--ease)}
+.ase-r:hover{transform:rotate(0)}
+.ase-r .big{font:900 clamp(60px,7vw,116px)/.82 var(--display);letter-spacing:-0.04em;color:var(--lime);white-space:nowrap}
+.ase-r .big small{display:block;font:600 14px/1.4 var(--text);letter-spacing:0;color:var(--muted);margin-top:12px;white-space:normal}
+.slots{display:flex;gap:8px;flex-wrap:wrap}
+.slots span{border:1px solid #333;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:600;color:#D6D4CE}
+.slots span:nth-child(2){background:var(--lime);color:var(--black);border-color:var(--lime)}
+
+/* ---------- pasos ---------- */
+.steps{background:var(--bone)}
+.step-list{margin:0 var(--m);padding:0;list-style:none;display:grid;gap:var(--gap)}
+.step{display:grid;grid-template-columns:clamp(70px,9vw,150px) minmax(0,1fr) minmax(0,1.2fr);gap:var(--gap);align-items:center;background:var(--white);border-radius:28px;padding:26px 28px;position:relative;overflow:hidden}
+.step::before{content:"";position:absolute;inset:0;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform 1.1s var(--ease) .15s;z-index:0}
+.step.in::before{transform:scaleX(1)}
+.step > *{position:relative;z-index:1}
+.step .n{font:900 clamp(48px,6vw,96px)/.8 var(--display);letter-spacing:-0.04em}
+.step h3{font:900 clamp(24px,2.4vw,40px)/.95 var(--display);font-stretch:112%;text-transform:uppercase;letter-spacing:-0.02em}
+.step p{font-size:16px;max-width:52ch}
 
 /* ---------- tienda digital ---------- */
-.shop{background:var(--bone)}
-.shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-inline:var(--m)}
-.prod{background:#fff;display:flex;flex-direction:column}
+.shop{background:var(--bone-2)}
+.shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-inline:var(--m)}
+.prod{background:var(--white);display:flex;flex-direction:column;border-radius:28px;overflow:hidden;transition:transform .45s var(--ease),box-shadow .45s}
+.prod:hover{transform:translateY(-6px);box-shadow:0 24px 40px -24px rgba(15,15,15,.45)}
 .cover{aspect-ratio:16/10;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:22px;color:var(--bone);background:var(--black)}
-.cover .ct{font:900 clamp(28px,2.6vw,42px)/.88 var(--display);font-stretch:112%;text-transform:uppercase;letter-spacing:-0.03em;position:relative;z-index:1;max-width:11ch}
-.cover .fmt{position:absolute;top:18px;left:22px;font-size:13px;font-weight:700;background:rgba(255,255,255,.12);padding:5px 9px;z-index:1}
-.cover::after{content:"";position:absolute;right:-30px;top:-30px;width:55%;aspect-ratio:1;border-radius:50%;background:var(--accent,var(--lime));opacity:.95;transition:transform .7s var(--ease-out)}
-.prod:hover .cover::after{transform:scale(1.08) translate(-6px,6px)}
-.cover.c2{background:#33420C}.cover.c3{background:var(--lime);color:var(--black)}.cover.c3::after{--accent:var(--black)}.cover.c3 .fmt{background:rgba(0,0,0,.1)}
-.cover.c4{background:var(--asphalt)}.cover.c5{background:#7E9E1C;color:var(--black)}.cover.c5::after{--accent:var(--bone)}.cover.c5 .fmt{background:rgba(0,0,0,.12)}
+.cover .ct{font:900 clamp(26px,2.4vw,40px)/.88 var(--display);font-stretch:112%;text-transform:uppercase;letter-spacing:-0.03em;position:relative;z-index:1;max-width:11ch}
+.cover .fmt{position:absolute;top:18px;left:22px;font-size:12px;font-weight:700;background:rgba(255,255,255,.14);padding:6px 10px;border-radius:999px;z-index:1}
+.cover::after{content:"";position:absolute;right:-30px;top:-30px;width:55%;aspect-ratio:1;border-radius:50%;background:var(--accent,var(--lime));transition:transform .8s var(--ease)}
+.prod:hover .cover::after{transform:scale(1.15) translate(-10px,10px)}
+.cover.c2{background:var(--olive)}.cover.c3{background:var(--lime);color:var(--black)}.cover.c3::after{--accent:var(--black)}.cover.c3 .fmt{background:rgba(0,0,0,.1)}
+.cover.c4{background:var(--asphalt)}.cover.c5{background:var(--moss);color:var(--black)}.cover.c5::after{--accent:var(--bone)}.cover.c5 .fmt{background:rgba(0,0,0,.12)}
 .prod-body{padding:22px;display:flex;flex-direction:column;gap:12px;flex:1}
-.prod-body p{font-size:16px;color:#2E2E2E}
+.prod-body p{font-size:15px;color:#2E2E2E}
 .prod-body .amount{font-size:clamp(28px,2.4vw,38px)}
-.prod.combo{grid-column:span 3;display:grid;grid-template-columns:5fr 7fr;background:var(--black);color:var(--bone)}
-.prod.combo .cover{aspect-ratio:auto;min-height:260px;background:var(--lime);color:var(--black)}
+.prod.combo{background:var(--black);color:var(--bone)}
+.prod.combo .cover{background:var(--lime);color:var(--black)}
 .prod.combo .cover::after{--accent:var(--black)}
 .prod.combo .cover .fmt{background:rgba(0,0,0,.1)}
-.prod.combo .prod-body{padding:32px 28px;justify-content:center}
 .prod.combo p{color:#D6D4CE}
-.prod.combo .amount small{color:var(--muted-dark)}
-.prod.combo s{color:var(--muted-dark);font-size:.5em;letter-spacing:0}
+.prod.combo s{opacity:.5;font-size:.5em;letter-spacing:0}
 
 /* ---------- cursos ---------- */
 .courses{background:var(--black);color:var(--bone)}
 .courses .sec-head p{color:#D6D4CE}
-.course-list{margin-inline:var(--m);display:grid;gap:4px}
-.course{display:grid;grid-template-columns:1fr 2fr auto;align-items:center;gap:24px;background:var(--ink-2);padding:28px}
-.course h3{font:900 clamp(26px,2.4vw,40px)/.95 var(--display);font-stretch:112%;text-transform:uppercase;color:var(--lime);letter-spacing:-0.02em}
-.course p{color:#D6D4CE;font-size:16px;max-width:60ch}
-.course .soon{display:block;font:700 13px/1 var(--text);color:var(--muted-dark);margin-bottom:10px;text-transform:uppercase;letter-spacing:.04em}
+.course-list{margin-inline:var(--m);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.course{background:var(--ink-2);padding:28px;border-radius:28px;display:flex;flex-direction:column;gap:14px;min-height:280px;position:relative;overflow:hidden}
+.course .soon{align-self:flex-start;font:700 12px/1 var(--text);color:var(--black);background:var(--lime);padding:6px 10px;border-radius:999px}
+.course h3{font:900 clamp(26px,2.4vw,38px)/.95 var(--display);font-stretch:112%;text-transform:uppercase;letter-spacing:-0.02em}
+.course p{color:#D6D4CE;font-size:15px}
+.course .btn{margin-top:auto;align-self:flex-start}
+.course::after{content:"";position:absolute;right:-40px;bottom:-40px;width:140px;aspect-ratio:1;border-radius:50%;border:2px dashed #3a3a3a;animation:spin 20s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
 
 /* ---------- pagos ---------- */
-.pay{background:var(--lime)}
-.pay-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-inline:var(--m)}
-.pay-col{background:var(--bone);padding:32px 28px;display:grid;gap:14px;align-content:start}
+.pay{background:var(--bone)}
+.pay-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin-inline:var(--m)}
+.pay-col{background:var(--white);padding:30px 28px;display:grid;gap:14px;align-content:start;border-radius:28px}
+.pay-col:nth-child(2){background:var(--black);color:var(--bone)}
 .pay-col h3{font:900 var(--t-l)/.95 var(--display);font-stretch:112%;text-transform:uppercase;letter-spacing:-0.02em}
 .methods{display:flex;flex-wrap:wrap;gap:6px}
-.methods li{background:#fff;padding:8px 12px;font-weight:700;font-size:14px}
+.methods li{background:var(--bone);padding:8px 14px;font-weight:700;font-size:14px;border-radius:999px}
+.pay-col:nth-child(2) .methods li{background:var(--ink-3)}
 
 /* ---------- faq ---------- */
-.faq{background:var(--bone)}
-.faq-list{margin-inline:var(--m);display:grid;gap:4px;max-width:980px}
-.faq details{background:#fff}
-.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:22px 26px;font-weight:600}
+.faq{background:var(--bone);padding-top:0}
+.faq-list{margin-inline:var(--m);display:grid;gap:8px;max-width:980px}
+.faq details{background:var(--white);border-radius:20px;overflow:hidden}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 24px;font-weight:600}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary .sign{flex:none;font-weight:700;transition:transform .3s var(--ease-out)}
-.faq details[open] summary .sign{transform:rotate(45deg)}
-.faq details p{padding:0 26px 26px;max-width:62ch;color:#2E2E2E}
+.faq summary .sign{flex:none;width:32px;height:32px;border-radius:50%;background:var(--bone);display:grid;place-items:center;font-weight:700;transition:transform .35s var(--spring),background-color .2s}
+.faq details[open] summary .sign{transform:rotate(45deg);background:var(--lime)}
+.faq details p{padding:0 24px 24px;max-width:62ch;color:#2E2E2E}
 
 /* ---------- cta + footer ---------- */
-.cta{min-height:64svh;background:var(--black);color:var(--bone);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(80px,10vw,150px) var(--m) 40px}
-.cta h2{font-size:var(--t-xl)}
+.cta{position:relative;overflow:hidden;min-height:80svh;background:var(--lime);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(80px,10vw,150px) var(--m) 40px}
+.cta h2{font-size:var(--t-xxl);position:relative}
 .cta h2 span{display:block}
-.cta-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:56px}
-.cta-foot p{max-width:44ch}
-footer{background:var(--bone);padding:56px var(--m) 28px;font-size:var(--t-s)}
+.cta-foot{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:56px}
+.cta-foot p{max-width:44ch;font-size:clamp(17px,1.4vw,21px)}
+.cta .big-s{position:absolute;right:-4vw;bottom:-18vw;font:900 60vw/.8 var(--display);color:rgba(15,15,15,.07);pointer-events:none;will-change:transform}
+footer{background:var(--black);color:var(--bone);padding:48px var(--m) 28px;font-size:var(--t-s)}
 .foot{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:flex-start}
 .foot nav{display:flex;gap:20px;flex-wrap:wrap}
 .foot nav a,.foot .contact a{text-decoration:none;padding:4px 0}
 .foot nav a:hover,.foot .contact a:hover{text-decoration:underline}
 .foot .contact{display:grid;gap:4px}
-.legal{margin-top:36px;color:#4A4A4A;max-width:80ch;line-height:1.5}
+.legal{margin-top:36px;color:var(--muted);max-width:80ch;line-height:1.5}
+
+/* ---------- floating whatsapp ---------- */
+.fab{position:fixed;right:18px;bottom:18px;z-index:25;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.5);transform:scale(0);transition:transform .45s var(--spring)}
+.fab.show{transform:scale(1)}
+.fab.show:hover{transform:scale(1.08)}
+.fab svg{width:30px;height:30px}
 
 /* ---------- pay dialog ---------- */
-dialog{border:0;padding:0;max-width:520px;width:calc(100% - 32px);background:var(--bone);color:var(--black)}
-dialog::backdrop{background:rgba(15,15,15,.6)}
-dialog[open]{animation:dlg .3s var(--ease-out)}
-@keyframes dlg{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+dialog{border:0;padding:0;max-width:520px;width:calc(100% - 32px);background:var(--bone);color:var(--black);border-radius:28px;overflow:hidden}
+dialog::backdrop{background:rgba(15,15,15,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+dialog[open]{animation:dlg .4s var(--spring)}
+@keyframes dlg{from{transform:translateY(24px) scale(.96);opacity:0}to{transform:none;opacity:1}}
 .dlg-head{background:var(--black);color:var(--bone);padding:24px 26px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
 .dlg-head h3{font:900 clamp(24px,3vw,32px)/.95 var(--display);font-stretch:112%;text-transform:uppercase;letter-spacing:-0.02em}
 .dlg-head .p{margin-top:10px;font-weight:700;color:var(--lime)}
-.x{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;font-size:26px;line-height:1;flex:none}
+.x{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:26px;line-height:1;flex:none;background:var(--ink-3)}
 .x:focus-visible{outline:3px solid var(--lime)}
 .dlg-body{padding:22px 26px 26px;display:grid;gap:10px}
-.opt{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 16px;text-decoration:none;background:#fff;padding:18px 20px;transition:background-color .15s,transform .15s}
+.opt{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 16px;text-decoration:none;background:var(--white);padding:18px 20px;border-radius:18px;transition:background-color .15s,transform .2s var(--spring)}
 .opt:hover{background:var(--lime)}
 .opt:active{transform:scale(.98)}
 .opt b{font-size:17px}
 .opt span{grid-column:1;font-size:14px;color:#3E3E3E}
-.opt .arrow{grid-column:2;grid-row:1 / 3;font-weight:700;font-size:20px}
+.opt .arrow{grid-column:2;grid-row:1 / 3;font-weight:700;font-size:20px;font-style:normal}
+.opt[hidden]{display:none}
 .dlg-note{font-size:13px;color:#4A4A4A;margin-top:6px}
 
-/* ---------- motion ---------- */
-.js .rise{opacity:0;transform:translateY(24px)}
-.js .rise.in{opacity:1;transform:none;transition:opacity .7s var(--ease-out),transform .7s var(--ease-out);transition-delay:var(--d,0ms)}
-.js .hero h1 span{transform:translateY(40px);opacity:0}
-.hero.ready h1 span{transform:none;opacity:1;transition:transform .8s var(--ease-out),opacity .8s var(--ease-out)}
-.hero.ready h1 span:nth-child(2){transition-delay:.08s}
-.hero.ready h1 span:nth-child(3){transition-delay:.16s}
-.js .phone{opacity:0;transform:rotate(10deg) translateY(60px)}
-.hero.ready .phone{opacity:1;transform:rotate(4deg);transition:transform 1s var(--ease-out) .2s,opacity .6s .2s}
+/* ---------- reveal motion ---------- */
+.js .rise{opacity:0;transform:translateY(40px);filter:blur(6px)}
+.js .rise.in{opacity:1;transform:none;filter:none;transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease),outline-color .3s,border-color .3s,background-color .3s;transition-delay:var(--d,0ms)}
+.js .rise.in.dim-o{opacity:.4;transition-delay:0ms}
+.js .rise.in.match{transform:translateY(-8px);transition-delay:0ms}
+.js .hero h1 .line > span{transform:translateY(105%)}
+.hero.ready h1 .line > span{transform:none;transition:transform 1s var(--ease)}
+.hero.ready h1 .line:nth-child(2) > span{transition-delay:.08s}
+.hero.ready h1 .line:nth-child(3) > span{transition-delay:.16s}
+.js .hero .fade{opacity:0;transform:translateY(16px)}
+.hero.ready .fade{opacity:1;transform:none;transition:opacity .8s var(--ease) .45s,transform .8s var(--ease) .45s}
+.js .stage{opacity:0;transform:translateY(80px) rotate(6deg)}
+.hero.ready .stage{opacity:1;transform:none;transition:transform 1.2s var(--ease) .25s,opacity .8s .25s}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .js .rise,.js .hero h1 span,.js .phone{opacity:1 !important;transform:none !important}
-  *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
+  .js .rise,.js .hero h1 .line > span,.js .hero .fade,.js .stage{opacity:1 !important;transform:none !important;filter:none !important}
+  *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important;animation-iteration-count:1 !important}
 }
 
 /* ---------- tablet ---------- */
 @media (max-width:1100px){
   .nav ul{display:none}
-  .hero h1,.hero-copy{grid-column:1 / 8}
-  .phone-wrap{grid-column:8 / 13}
-  .phone{width:min(280px,32vw)}
-  .sold{left:-36%}
-  .ases-list,.plan-list,.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .prod.combo{grid-column:span 2}
-  .plan.dark{grid-column:span 2;min-height:0}
-  .sec-head h2,.sec-head p{grid-column:1 / -1}
-  .row h3{grid-column:2 / 13;margin-bottom:16px}
-  .row .txt{grid-column:2 / 13}
-  .course{grid-template-columns:1fr auto}
-  .course p{grid-column:1 / -1;grid-row:2}
+  .hero-field{grid-template-columns:1fr;row-gap:64px}
+  .stage{width:min(300px,60vw)}
+  .sec-head{grid-template-columns:1fr}
+  .t1,.t2,.t3,.t4{grid-column:span 3}
+  .plan-list,.shop-grid,.course-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .plan.dark,.course:last-child{grid-column:span 2}
+  .live-plan{grid-template-columns:1fr 1fr}
+  .live-plan .foot-row{grid-column:span 2;flex-direction:row;align-items:flex-end}
+  .ase-card{grid-template-columns:1fr}
+  .step{grid-template-columns:auto 1fr}
+  .step p{grid-column:2}
 }
 
 /* ---------- phone ---------- */
 @media (max-width:720px){
-  :root{--t-xxl:15.5vw;--t-xl:12vw;--t-l:clamp(28px,8.4vw,40px);--t-m:17px}
+  .hero h1{font-size:12.2vw}
+  :root{--t-xxl:13.6vw;--t-xl:12vw;--t-l:clamp(26px,8vw,38px)}
+  .nav{inset:10px 10px auto 10px}
   .nav .btn{display:none}
-  .hero-field{grid-template-columns:1fr;padding-top:96px;row-gap:36px}
-  .hero h1,.hero-copy,.phone-wrap{grid-column:1}
-  .hero h1{font-stretch:100%}
-  .phone-wrap{justify-self:end;margin-right:8vw}
-  .phone{width:58vw}
-  .sold{left:-46%;top:24%;width:140px}
-  .sold b{font-size:24px}
-  .hero-band{flex-direction:column;align-items:stretch}
-  .hero-band .acts{flex-direction:column}
-  .hero-band .btn{width:100%}
-  .solve > h2,.cta h2,.sec-head h2{font-stretch:100%}
-  .row .num{grid-column:1 / -1;margin-bottom:10px}
-  .row h3,.row .txt{grid-column:1 / -1}
-  .ases-list,.plan-list,.shop-grid,.pay-cols{grid-template-columns:1fr}
-  .prod.combo,.plan.dark{grid-column:auto}
-  .prod.combo{grid-template-columns:1fr}
-  .plan,.ase{min-height:0}
+  .hero-field{padding-top:100px}
+  .hero h1,.cta h2,.sec-head h2,.ase-l h2{font-stretch:100%}
+  .hero-acts .btn{flex:1 1 100%}
+  .stage{width:60vw;margin-left:12vw}
+  .chip.c-sold{left:-28%}
+  .chip.c-ai{right:-22%;width:140px}
+  .bento{grid-template-columns:1fr}
+  .t1,.t2,.t3,.t4,.t5{grid-column:auto}
+  .t5{flex-direction:column;align-items:flex-start;gap:12px}
+  .tile{min-height:0;padding:24px 22px}
+  .plan-list,.shop-grid,.course-list,.pay-cols,.notes{grid-template-columns:1fr}
+  .plan.dark,.course:last-child{grid-column:auto}
+  .live-plan{grid-template-columns:1fr;padding:24px 22px}
+  .live-plan ul{grid-template-columns:1fr}
+  .live-plan .foot-row{grid-column:auto;flex-direction:column;align-items:stretch}
+  .plan{padding:26px 22px}
   .foot-row .btn{width:100%}
-  .course{grid-template-columns:1fr;padding:24px 20px}
-  .course p{grid-row:auto}
-  .course .btn{width:100%}
+  .step{grid-template-columns:1fr;padding:22px}
+  .step p{grid-column:auto}
   .cta-foot .btn{width:100%}
-  .ase,.plan,.pay-col{padding:28px 20px}
+  .ase-r{transform:none;padding:26px 22px}
 }
 </style>
 </head>
 <body>
-<header class="nav on-lime">
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="nav" id="nav">
   <a class="mark" href="#top" aria-label="Saval Agency, inicio"><span class="iso" aria-hidden="true">S</span><span class="word">SAVAL</span></a>
   <nav aria-label="Principal">
     <ul>
-      <li><a href="#lives">Lives</a></li>
-      <li><a href="#asesorias">Asesorías</a></li>
+      <li><a href="#que-hacemos">Qué hacemos</a></li>
       <li><a href="#planes">Planes</a></li>
+      <li><a href="#asesoria">Asesoría</a></li>
       <li><a href="#tienda">Guías</a></li>
       <li><a href="#cursos">Cursos</a></li>
     </ul>
@@ -321,118 +462,189 @@ dialog[open]{animation:dlg .3s var(--ease-out)}
       <button type="button" data-cur="COP" aria-pressed="true">COP</button>
       <button type="button" data-cur="USD" aria-pressed="false">USD</button>
     </div>
-    <a class="btn btn-black btn-sm" data-wa="Hola Saval, quiero información sobre sus planes." href="#">WhatsApp</a>
+    <a class="btn btn-lime btn-sm" data-wa="Hola Saval, quiero información sobre sus planes." href="#">Escríbenos</a>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero on-lime" aria-labelledby="hero-title">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="glow g1" aria-hidden="true"></div>
+    <div class="glow g2" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
     <div class="hero-field">
       <div class="hero-copy">
-        <h1 class="display" id="hero-title"><span>Lives</span><span>que venden.</span><span>Cuentas sanas.</span></h1>
-        <p class="sub">Te enseñamos a vender en vivo en TikTok, a resolver restricciones de cuenta y a convertir tu audiencia en ingresos.</p>
+        <span class="pill fade"><b>EN VIVO</b> IA + TikTok Live para negocios</span>
+        <h1 class="display" id="hero-title">
+          <span class="line"><span>Tu negocio</span></span>
+          <span class="line"><span>vendiendo con</span></span>
+          <span class="line"><span class="rot" aria-hidden="true"><span class="on">IA.</span><span>TikTok.</span><span>lives.</span></span><span class="sr">IA y TikTok Live.</span></span>
+        </h1>
+        <p class="sub fade">Te enseñamos a usar la inteligencia artificial para crear mejor contenido y a transmitir en TikTok Live sin miedo a las restricciones.</p>
+        <div class="hero-acts fade">
+          <a class="btn btn-lime" href="#planes">Ver los 4 planes <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-line" href="#asesoria">Asesoría por <span data-price="asesoria">$45.000</span></a>
+        </div>
+        <div class="stats fade">
+          <div><b>4</b><span>planes según tu negocio</span></div>
+          <div><b>2</b><span>modalidades: virtual o en tu tienda</span></div>
+          <div><b>1</b><span>mes de acompañamiento</span></div>
+        </div>
       </div>
-      <div class="phone-wrap" aria-hidden="true">
+      <div class="stage" aria-hidden="true">
         <div class="phone">
           <div class="screen">
+            <div class="person"></div>
             <div class="top">
-              <div class="who-pill"><i>S</i>tu.marca</div>
+              <div class="who-pill"><i>S</i>tu.negocio</div>
               <div><span class="live-tag">LIVE</span><span class="viewers" id="viewers">1.284</span></div>
             </div>
             <div class="comments" id="comments"></div>
             <div class="hearts" id="hearts"></div>
             <div class="pinned">
               <div class="thumb">S</div>
-              <div class="pt"><b>Producto fijado</b><span>Quedan 12 unidades</span></div>
+              <div class="pt"><b>Producto fijado</b><span>Quedan 12</span></div>
               <div class="buy">Comprar</div>
             </div>
             <div class="bar">Escribe un comentario…</div>
           </div>
         </div>
-        <div class="sold"><b id="sold">47</b>ventas en este live</div>
+        <div class="chip c-sold"><b id="sold">47</b>ventas en este live</div>
+        <div class="chip c-ai">La IA revisó tu reel<b>8,4/10</b><div class="meter"><i></i></div></div>
       </div>
     </div>
-    <div class="hero-band">
-      <p>Planes mensuales, asesorías uno a uno, guías descargables y cursos. Pagas desde Colombia o desde cualquier país con tarjeta.</p>
-      <div class="acts">
-        <a class="btn btn-lime" href="#planes">Ver planes <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="btn btn-line" href="#asesorias">Agendar asesoría</a>
-      </div>
+    <div class="marquee" aria-hidden="true">
+      <div class="track" id="track"><span>IA que edita</span><span>IA que audita</span><span>TikTok Live</span><span>Sin restricciones</span><span>Más contenido</span><span>Más lives</span><span>Más ventas</span></div>
     </div>
   </section>
 
-  <section class="solve" id="lives" aria-labelledby="solve-title">
-    <h2 class="display rise" id="solve-title"><span>Tres cosas</span><span class="dim">que resolvemos</span></h2>
-
-    <article class="row grid rise">
-      <span class="num">01</span>
-      <h3>Lives en TikTok</h3>
-      <div class="txt">
-        <p>Armamos tu live de principio a fin: guion, escena, luces, ofertas y cierre de venta. Te acompañamos en vivo hasta que lo hagas solo con confianza.</p>
-        <ul class="chips"><li>Guion y escaleta</li><li>Montaje con OBS o LIVE Studio</li><li>Moderación</li><li>Ofertas por tiempo</li><li>Métricas después del live</li></ul>
-      </div>
-    </article>
-
-    <article class="row grid rise">
-      <span class="num">02</span>
-      <h3>Restricciones de cuenta</h3>
-      <div class="txt">
-        <p>Si tu cuenta perdió alcance, te quitaron el live o te llegó una infracción, revisamos qué pasó, preparamos la apelación y ajustamos tu contenido a las normas para que no se repita.</p>
-        <ul class="chips"><li>Diagnóstico de la cuenta</li><li>Apelaciones</li><li>Normas de la comunidad</li><li>Contenido que no se cae</li></ul>
-      </div>
-    </article>
-
-    <article class="row grid rise">
-      <span class="num">03</span>
-      <h3>Monetización</h3>
-      <div class="txt">
-        <p>Convertimos la audiencia en dinero: ventas en vivo, TikTok Shop, regalos del live, colaboraciones con marcas y productos digitales propios.</p>
-        <ul class="chips"><li>TikTok Shop</li><li>Regalos y suscripciones</li><li>Marcas</li><li>Infoproductos</li></ul>
-      </div>
-    </article>
-  </section>
-
-  <section class="sec ases" id="asesorias" aria-labelledby="ases-title">
-    <div class="sec-head grid wrap">
-      <span class="kicker">Uno a uno, por videollamada</span>
-      <h2 class="display rise" id="ases-title">Asesorías</h2>
-      <p class="rise">Una sesión con alguien del equipo para resolver un problema puntual. Pagas, eliges el horario por WhatsApp y te llevas un plan escrito.</p>
+  <section class="sec what" id="que-hacemos" aria-labelledby="what-title">
+    <div class="sec-head wrap">
+      <span class="kicker">Qué hacemos</span>
+      <h2 class="display rise" id="what-title">Más contenido.<br>Más lives.<br><span class="hl">Más ventas.</span></h2>
+      <p class="rise" style="--d:100ms">Ayudamos a los negocios a crecer en redes. Ponemos la IA a trabajar en tu contenido y te enseñamos a vender en TikTok Live con una estrategia clara.</p>
     </div>
-    <div class="ases-list" data-list="asesorias"></div>
+    <div class="bento">
+      <article class="tile t1 rise">
+        <h3>IA que edita</h3>
+        <p>Aprendes a editar tus videos con inteligencia artificial. Menos horas frente al celular, más videos publicados.</p>
+        <div class="demo tl" aria-hidden="true">
+          <div class="row"><i style="--f:2"></i><i class="cut" style="--f:1.2"></i><i class="k" style="--f:3"></i><i class="cut" style="--f:.8"></i><i style="--f:2"></i></div>
+          <div class="row"><i class="k" style="--f:1.5"></i><i style="--f:2.5"></i><i class="cut" style="--f:1.5"></i><i class="k" style="--f:2"></i></div>
+          <div class="lbl"><span>Video de 3 min</span><b>Listo en 45 s</b></div>
+        </div>
+      </article>
+      <article class="tile t2 rise" style="--d:80ms">
+        <h3>IA que audita</h3>
+        <p>La IA revisa tus publicaciones y te dice qué está funcionando, qué no y qué cambiar.</p>
+        <div class="demo score" aria-hidden="true">
+          <div class="ring" id="ring"><b id="ring-n">0</b></div>
+          <ul><li><i>✓</i>Gancho fuerte</li><li><i>✓</i>Buena luz</li><li class="bad"><i>!</i>Falta llamado a la acción</li></ul>
+        </div>
+      </article>
+      <article class="tile t3 rise">
+        <h3>TikTok Live</h3>
+        <p>Estrategia para tus transmisiones: cómo arrancar, qué mostrar y cómo convertir viewers en clientes.</p>
+        <div class="demo lv" aria-hidden="true">
+          <div><b data-count="1284">0</b><span>viewers</span></div>
+          <div><b data-count="312">0</b><span>comentarios</span></div>
+          <div><b data-count="47">0</b><span>ventas</span></div>
+        </div>
+      </article>
+      <article class="tile t4 rise" style="--d:80ms">
+        <h3>Sin restricciones</h3>
+        <p>Te explicamos las reglas de TikTok para que tu cuenta no se frene ni te bloqueen el live.</p>
+        <ul class="demo ck" aria-hidden="true"><li><i>✓</i>Normas claras</li><li><i>✓</i>Contenido seguro</li><li><i>✓</i>Live sin cortes</li></ul>
+      </article>
+      <article class="tile t5 rise">
+        <b>4</b>
+        <p>planes según el punto en que está tu negocio: solo Live, aprender con IA, tener herramientas propias o que te acompañemos todo el mes.</p>
+      </article>
+    </div>
   </section>
 
   <section class="sec plans" id="planes" aria-labelledby="plans-title">
-    <div class="sec-head grid wrap">
-      <span class="kicker">Acompañamiento mensual</span>
-      <h2 class="display rise" id="plans-title">Planes</h2>
-      <p class="rise">Sin permanencia. Pagas mes a mes y cancelas cuando quieras avisando antes del siguiente pago.</p>
+    <div class="sec-head wrap">
+      <span class="kicker">Planes</span>
+      <h2 class="display rise" id="plans-title">Elige cómo<br>quieres crecer.</h2>
+      <p class="rise" style="--d:100ms">Cada plan cubre un mes de trabajo. ¿No sabes cuál? Toca lo que quieres y te lo marcamos.</p>
     </div>
+    <div class="picker rise" role="group" aria-label="¿Qué plan me sirve?">
+      <span>Quiero…</span>
+      <button type="button" data-pick="live" aria-pressed="false">Solo arrancar en Live</button>
+      <button type="button" data-pick="arranque" aria-pressed="false">Aprender desde donde esté</button>
+      <button type="button" data-pick="crecimiento" aria-pressed="false">Que vayan a mi tienda</button>
+      <button type="button" data-pick="socio" aria-pressed="false">Que lo instalen todo</button>
+    </div>
+    <div id="plan-live"></div>
     <div class="plan-list" data-list="planes"></div>
+
+    <div class="compare" id="compare">
+      <h3 class="rise">Todo, lado a lado.</h3>
+      <div class="scroll rise">
+        <table>
+          <thead><tr><th scope="col">Incluye</th><th scope="col">Live<small data-th="live"></small></th><th scope="col">Arranque<small data-th="arranque"></small></th><th scope="col" class="f">Crecimiento<small data-th="crecimiento"></small></th><th scope="col">Socio Total<small data-th="socio"></small></th></tr></thead>
+          <tbody id="cmp"></tbody>
+        </table>
+      </div>
+      <div class="notes">
+        <div class="rise"><b>¿Qué es un perfil de respaldo?</b><p>Una segunda cuenta lista para salir en vivo. Si tu cuenta principal recibe una restricción, sigues transmitiendo y vendiendo ese mismo día.</p></div>
+        <div class="rise" style="--d:80ms"><b>¿Qué evalúa la herramienta?</b><p>Cada reel antes de publicarlo: si engancha, qué falla y cómo mejorarlo. Decides con datos, no a ojo.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec ase on-lime" id="asesoria" aria-labelledby="ase-title">
+    <div class="ase-card">
+      <div class="ase-l">
+        <span class="kicker">Asesoría puntual</span>
+        <h2 class="display rise" id="ase-title">Una llamada,<br>tu duda resuelta.</h2>
+        <p class="rise" style="--d:80ms">Una videollamada con el equipo para resolver lo que te frena hoy: tu primer live, una restricción, cómo usar la IA en tus videos o qué plan te conviene.</p>
+        <ul class="rise" style="--d:160ms"><li>Por videollamada</li><li>Desde Colombia o cualquier país</li><li>Agendas por WhatsApp</li></ul>
+      </div>
+      <div class="ase-r rise" style="--d:120ms">
+        <div class="big"><span data-price="asesoria">$45.000</span><small data-unit="asesoria">pesos colombianos · pago único</small></div>
+        <div class="slots" aria-hidden="true"><span>Lun 10:00 a. m.</span><span>Mar 3:00 p. m.</span><span>Jue 6:00 p. m.</span></div>
+        <button type="button" class="btn btn-lime" data-buy="asesoria">Reservar mi asesoría <span class="arrow" aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec steps" id="como" aria-labelledby="steps-title">
+    <div class="sec-head wrap">
+      <span class="kicker">Cómo empezamos</span>
+      <h2 class="display rise" id="steps-title">Del primer mensaje al primer live, <span class="hl">en 4 pasos.</span></h2>
+    </div>
+    <ol class="step-list">
+      <li class="step rise"><span class="n">01</span><h3>Eliges tu plan</h3><p>Nos escribes, resolvemos dudas y confirmamos el plan que va con tu negocio.</p></li>
+      <li class="step rise"><span class="n">02</span><h3>Revisamos tu cuenta</h3><p>La IA audita tus publicaciones y vemos dónde estás hoy en TikTok e Instagram.</p></li>
+      <li class="step rise"><span class="n">03</span><h3>Aprendes y aplicas</h3><p>Estrategia de live y reglas de TikTok, más IA para editar desde Arranque. En Live y Arranque, por videollamada. En Crecimiento y Socio Total, en tu tienda. En Socio Total, nosotros instalamos todo.</p></li>
+      <li class="step rise"><span class="n">04</span><h3>Grabamos y salimos en vivo</h3><p>Te acompañamos en tus videos (5 u 8 según el plan) y con visitas a tu tienda (4 u 8) durante todo el mes.</p></li>
+    </ol>
   </section>
 
   <section class="sec shop" id="tienda" aria-labelledby="shop-title">
-    <div class="sec-head grid wrap">
+    <div class="sec-head wrap">
       <span class="kicker">Descarga inmediata</span>
       <h2 class="display rise" id="shop-title">Guías y plantillas</h2>
-      <p class="rise">Lo que usamos con nuestros clientes, listo para que lo apliques hoy. Pago único, acceso para siempre.</p>
+      <p class="rise" style="--d:100ms">Lo que usamos con nuestros clientes, listo para que lo apliques hoy. Pago único, acceso para siempre.</p>
     </div>
     <div class="shop-grid" data-list="productos"></div>
   </section>
 
   <section class="sec courses" id="cursos" aria-labelledby="courses-title">
-    <div class="sec-head grid wrap">
+    <div class="sec-head wrap">
       <span class="kicker">Muy pronto</span>
       <h2 class="display rise" id="courses-title">Cursos</h2>
-      <p class="rise">Cursos grabados para aprender a tu ritmo. Únete a la lista y te avisamos primero, con precio de lanzamiento.</p>
+      <p class="rise" style="--d:100ms">Cursos grabados para aprender a tu ritmo. Únete a la lista y te avisamos primero, con precio de lanzamiento.</p>
     </div>
     <div class="course-list" data-list="cursos"></div>
   </section>
 
-  <section class="sec pay on-lime" id="pagos" aria-labelledby="pay-title">
-    <div class="sec-head grid wrap">
+  <section class="sec pay" id="pagos" aria-labelledby="pay-title">
+    <div class="sec-head wrap">
       <span class="kicker">Pagos seguros</span>
-      <h2 class="display rise" id="pay-title">Pagas desde donde estés</h2>
-      <p class="rise">Cada botón de compra te deja elegir cómo pagar. Recibes la confirmación al instante y te escribimos por WhatsApp para empezar.</p>
+      <h2 class="display rise" id="pay-title">Pagas desde donde estés.</h2>
+      <p class="rise" style="--d:100ms">Cada botón de compra te deja elegir cómo pagar. Después te escribimos por WhatsApp para empezar.</p>
     </div>
     <div class="pay-cols">
       <div class="pay-col rise">
@@ -449,23 +661,25 @@ dialog[open]{animation:dlg .3s var(--ease-out)}
   </section>
 
   <section class="sec faq" id="preguntas" aria-labelledby="faq-title">
-    <div class="sec-head grid wrap">
-      <h2 class="display rise" id="faq-title">Preguntas</h2>
+    <div class="sec-head wrap">
+      <span class="kicker">Preguntas</span>
+      <h2 class="display rise" id="faq-title">Lo que más nos preguntan</h2>
     </div>
     <div class="faq-list">
-      <details><summary>¿Recuperan cualquier cuenta restringida o baneada? <span class="sign" aria-hidden="true">+</span></summary><p>No prometemos eso, porque la decisión final la toma TikTok. Lo que sí hacemos es revisar el caso, preparar la apelación correcta y ajustar tu contenido a las normas. Si la cuenta no se puede recuperar, te ayudamos a arrancar bien una nueva.</p></details>
-      <details><summary>¿Necesito muchos seguidores para hacer lives? <span class="sign" aria-hidden="true">+</span></summary><p>TikTok pide un mínimo de seguidores y edad para abrir lives. Si todavía no llegas, el plan Arranque está pensado justo para eso: crecer hasta habilitar el live y salir con la primera transmisión preparada.</p></details>
-      <details><summary>¿Cómo recibo las guías después de pagar? <span class="sign" aria-hidden="true">+</span></summary><p>Apenas se confirma el pago te llega el enlace de descarga. Si pagas por transferencia, mándanos el comprobante por WhatsApp y te lo enviamos ahí mismo.</p></details>
+      <details><summary>¿Cuál plan me conviene? <span class="sign" aria-hidden="true">+</span></summary><p>Si solo quieres arrancar en Live, Plan Live (1 llamada). Si quieres aprender desde donde estés, Arranque (virtual). Si quieres que vayamos a tu tienda, Crecimiento (4 visitas). Si quieres que lo instalemos todo y estemos más presentes, Socio Total (8 visitas).</p></details>
+      <details><summary>¿Los planes presenciales son en cualquier ciudad? <span class="sign" aria-hidden="true">+</span></summary><p>Crecimiento y Socio Total incluyen visitas a tu tienda. Escríbenos con tu ciudad y te confirmamos si llegamos. Live, Arranque y la asesoría son 100% virtuales y funcionan desde cualquier país.</p></details>
+      <details><summary>¿Me garantizan que no me van a restringir la cuenta? <span class="sign" aria-hidden="true">+</span></summary><p>Nadie puede garantizar eso, porque la decisión final es de TikTok. Lo que hacemos es explicarte las reglas, revisar tu contenido y acompañarte para que el riesgo sea mucho menor.</p></details>
       <details><summary>¿Puedo pagar desde fuera de Colombia? <span class="sign" aria-hidden="true">+</span></summary><p>Sí. En el botón de compra elige "Pago desde otro país" y paga con tu tarjeta Visa, Mastercard o American Express, o con PayPal. Puedes ver los precios en dólares con el botón USD de arriba.</p></details>
-      <details><summary>¿Los planes tienen permanencia? <span class="sign" aria-hidden="true">+</span></summary><p>No. Pagas mes a mes y puedes cancelar cuando quieras avisando antes de la siguiente fecha de pago.</p></details>
+      <details><summary>¿Cómo recibo las guías después de pagar? <span class="sign" aria-hidden="true">+</span></summary><p>Apenas se confirma el pago te llega el enlace de descarga. Si pagas por transferencia, mándanos el comprobante por WhatsApp y te lo enviamos ahí mismo.</p></details>
     </div>
   </section>
 
-  <section class="cta" aria-labelledby="cta-title">
-    <h2 class="display" id="cta-title"><span>¿No sabes</span><span>por dónde</span><span>empezar?</span></h2>
+  <section class="cta on-lime" aria-labelledby="cta-title">
+    <div class="big-s" id="bigs" aria-hidden="true">S</div>
+    <h2 class="display" id="cta-title"><span>¿Listo</span><span>para crecer?</span></h2>
     <div class="cta-foot">
-      <p>Escríbenos y en una conversación corta te decimos qué plan, asesoría o guía te sirve, sin compromiso.</p>
-      <a class="btn btn-lime" data-wa="Hola Saval, no sé por dónde empezar. Mi cuenta de TikTok es: " href="#">Hablar por WhatsApp <span class="arrow" aria-hidden="true">→</span></a>
+      <p>Escríbenos y elegimos tu plan juntos. Te respondemos por WhatsApp o por DM en @saval.agency.</p>
+      <a class="btn btn-black" data-wa="Hola Saval, quiero elegir mi plan. Mi negocio es: " href="#">Elegir mi plan <span class="arrow" aria-hidden="true">→</span></a>
     </div>
   </section>
 </main>
@@ -474,15 +688,17 @@ dialog[open]{animation:dlg .3s var(--ease-out)}
   <div class="foot">
     <a class="mark" href="#top" aria-label="Saval Agency, inicio"><span class="iso" aria-hidden="true">S</span><span class="word">SAVAL AGENCY</span></a>
     <nav aria-label="Pie de página">
-      <a href="#lives">Lives</a><a href="#asesorias">Asesorías</a><a href="#planes">Planes</a><a href="#tienda">Guías</a><a href="#cursos">Cursos</a><a href="#pagos">Pagos</a>
+      <a href="#que-hacemos">Qué hacemos</a><a href="#planes">Planes</a><a href="#asesoria">Asesoría</a><a href="#tienda">Guías</a><a href="#cursos">Cursos</a><a href="#pagos">Pagos</a>
     </nav>
     <div class="contact">
       <a data-wa="Hola Saval" href="#">WhatsApp 313 699 2754</a>
-      <a href="https://instagram.com/saval.agency" rel="noopener">Instagram @saval.agency</a>
+      <a href="https://instagram.com/saval.agency" rel="noopener" target="_blank">Instagram @saval.agency</a>
     </div>
   </div>
-  <p class="legal">Saval Agency es una agencia independiente. No está afiliada a TikTok ni a ByteDance. Los resultados dependen de cada cuenta y de las decisiones de la plataforma. © <span id="year">2026</span> Saval Agency.</p>
+  <p class="legal">Saval Agency es una agencia independiente. No está afiliada a TikTok ni a ByteDance. Los resultados dependen de cada negocio y de las decisiones de la plataforma. © <span id="year">2026</span> Saval Agency.</p>
 </footer>
+
+<a class="fab" id="fab" data-wa="Hola Saval, tengo una pregunta." href="#" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
 
 <dialog id="pay" aria-labelledby="pay-name">
   <div class="dlg-head">
@@ -500,7 +716,7 @@ dialog[open]{animation:dlg .3s var(--ease-out)}
 <script>
 /* =====================================================================
    CATÁLOGO · Edita aquí precios, textos y links de pago.
-   - cop: precio en pesos. usd: precio en dólares.
+   - cop: precio en pesos. usd: precio en dólares (null = solo Colombia).
    - pagoCO: link de pago de Wompi (Colombia).
    - pagoIntl: link para tarjeta internacional (Wompi, PayPal o Hotmart).
    Si un link está vacío (""), el botón abre WhatsApp con el pedido.
@@ -508,38 +724,52 @@ dialog[open]{animation:dlg .3s var(--ease-out)}
 var WA_NUMBER = "573136992754";
 
 var CATALOGO = {
-  asesorias: [
-    { id:"diag", tag:"60 minutos", nombre:"Diagnóstico de cuenta",
-      texto:"Revisamos tu perfil, tus videos y tus lives para decirte qué está frenando el alcance.",
-      incluye:["Revisión de perfil y últimos 20 videos","Estado de la cuenta y alertas","Plan de acción escrito"],
-      cop:150000, usd:39, pagoCO:"", pagoIntl:"" },
-    { id:"rescate", tag:"Caso completo", nombre:"Rescate de cuenta restringida",
-      texto:"Para cuentas con live bloqueado, infracciones o caída fuerte de alcance.",
-      incluye:["Análisis de la restricción","Apelación redactada y enviada contigo","Seguimiento por 15 días"],
-      cop:290000, usd:75, pagoCO:"", pagoIntl:"" },
-    { id:"livecoach", tag:"Te acompañamos en vivo", nombre:"Coaching de live",
-      texto:"Preparamos un live contigo, lo acompañamos en tiempo real y lo revisamos al final.",
-      incluye:["Guion y oferta del live","Acompañamiento durante la transmisión","Revisión de métricas y mejoras"],
-      cop:220000, usd:59, pagoCO:"", pagoIntl:"" }
-  ],
+  asesoria: { id:"asesoria", nombre:"Asesoría puntual", cop:45000, usd:20, pagoCO:"", pagoIntl:"" },
+
+  planLive: { id:"live", etiqueta:"Solo Live", nombre:"Plan Live",
+    para:"Para el negocio que solo quiere arrancar en TikTok Live.",
+    incluye:["1 reunión virtual","TikTok Live y restricciones explicadas","Plan de acción para tu negocio","Acompañamiento en restricciones en tus primeros lives"],
+    cop:365000, usd:95, pagoCO:"", pagoIntl:"" },
+
   planes: [
-    { id:"arranque", nombre:"Arranque", para:"Para quien empieza o quiere habilitar sus primeros lives.",
-      incluye:["4 asesorías al mes (1 por semana)","Optimización de perfil","Calendario de contenido mensual","Guion para tus primeros lives","Soporte por WhatsApp"],
-      cop:490000, usd:129, pagoCO:"", pagoIntl:"" },
-    { id:"livepro", nombre:"Live Pro", destacado:"El más pedido", para:"Para marcas que ya hacen lives y quieren vender más en cada uno.",
-      incluye:["Todo lo de Arranque","Acompañamiento en 8 lives al mes","Escena, overlays y ofertas","Monitoreo de restricciones","Reporte mensual de ventas y métricas"],
-      cop:990000, usd:259, pagoCO:"", pagoIntl:"" },
-    { id:"agencia", nombre:"Agencia", oscuro:true, para:"Nosotros operamos tu TikTok: lives, contenido y tienda.",
-      incluye:["Todo lo de Live Pro","Operación de 12 lives al mes","Contenido y edición de videos","TikTok Shop y catálogo","Gestión de colaboraciones con marcas"],
-      cop:1890000, usd:489, pagoCO:"", pagoIntl:"" }
+    { id:"arranque", etiqueta:"Plan 1", nombre:"Arranque", modo:["Virtual","1 mes"],
+      para:"Asesoría 100% virtual para aprender a usar la IA y entrar a TikTok Live con bases claras.",
+      incluye:["Edición de videos con IA","Auditoría de tus publicaciones con IA","TikTok Live: estrategia de transmisión","Restricciones de TikTok y cómo evitarlas","Asesoría virtual donde te explicamos todo"],
+      cop:599000, usd:155, pagoCO:"", pagoIntl:"" },
+    { id:"crecimiento", etiqueta:"Plan 2 · El más completo", nombre:"Crecimiento", destacado:true, modo:["Presencial","4 visitas"],
+      para:"Todo el Plan 1, ahora presencial: un mes de acompañamiento en tu negocio, más herramientas automáticas.",
+      incluye:["Todo el Plan Arranque, presencial","4 visitas a tu tienda durante el mes","Herramienta automática que evalúa tu contenido: qué está bien, qué está mal y cómo mejorar cada reel","Herramienta que crea carruseles automáticamente","Acompañamiento en 5 videos"],
+      cop:1000000, usd:null, pagoCO:"", pagoIntl:"" },
+    { id:"socio", etiqueta:"Plan 3", nombre:"Socio Total", oscuro:true, modo:["Presencial","8 visitas"],
+      para:"Nosotros instalamos todo en tu negocio. Tú no tocas nada técnico.",
+      incluye:["Todo el Plan Crecimiento","8 visitas a tu tienda durante el mes","Instalación completa por nuestra cuenta: herramientas, cuentas y configuración","8 videos (en vez de 5)","Soporte en TikTok y restricciones","Perfiles de respaldo para que nunca te quedes sin transmitir"],
+      cop:2000000, usd:null, pagoCO:"", pagoIntl:"" }
   ],
+
+  /* Tabla comparativa: [Live, Arranque, Crecimiento, Socio Total]. true = incluido, false = no, o un texto. */
+  comparativa: [
+    ["Aprendes a editar videos con IA", false, true, true, true],
+    ["Auditoría de publicaciones con IA", false, true, true, true],
+    ["Estrategia de TikTok Live", true, true, true, true],
+    ["Restricciones de TikTok explicadas", true, true, true, true],
+    ["Modalidad", "Virtual", "Virtual", "Presencial", "Presencial"],
+    ["Visitas a tu tienda en el mes", false, false, "4", "8"],
+    ["Herramienta que evalúa tus reels", false, false, true, true],
+    ["Herramienta que crea carruseles", false, false, true, true],
+    ["Videos con acompañamiento", false, false, "5", "8"],
+    ["Instalamos todo por ti", false, false, false, true],
+    ["Acompañamiento todo el mes", false, false, true, true],
+    ["Soporte en TikTok y restricciones", "Primeros lives", false, false, true],
+    ["Perfiles de respaldo para transmitir", false, false, false, true]
+  ],
+
   productos: [
     { id:"cuentalimpia", formato:"Guía PDF", color:"c1", nombre:"Cuenta limpia",
       texto:"Las normas de TikTok explicadas en simple, qué evita las restricciones y qué hacer si ya te llegó una.",
       cop:49000, usd:12, pagoCO:"", pagoIntl:"" },
-    { id:"apelacion", formato:"Plantillas", color:"c2", nombre:"Kit de apelación",
-      texto:"Plantillas de apelación para cada tipo de infracción y la lista de pasos para presentarlas bien.",
-      cop:69000, usd:17, pagoCO:"", pagoIntl:"" },
+    { id:"prompts", formato:"Pack de prompts", color:"c2", nombre:"IA para tus videos",
+      texto:"Los prompts y apps de IA que usamos para editar, subtitular y escribir guiones en minutos.",
+      cop:59000, usd:15, pagoCO:"", pagoIntl:"" },
     { id:"guiones", formato:"30 guiones", color:"c3", nombre:"Lives que venden",
       texto:"30 escaletas de live listas: apertura, oferta, objeciones y cierre, por tipo de negocio.",
       cop:79000, usd:19, pagoCO:"", pagoIntl:"" },
@@ -551,147 +781,220 @@ var CATALOGO = {
       cop:49000, usd:12, pagoCO:"", pagoIntl:"" },
     { id:"combo", formato:"Todo junto", combo:true, nombre:"Pack completo",
       texto:"Las cinco guías y plantillas en un solo pago, más las actualizaciones que saquemos.",
-      cop:199000, usd:49, antesCop:305000, antesUsd:75, pagoCO:"", pagoIntl:"" }
+      cop:199000, usd:49, antesCop:295000, antesUsd:73, pagoCO:"", pagoIntl:"" }
   ],
+
   cursos: [
-    { id:"curso-live", nombre:"Live que vende", texto:"De cero a tu primer live con ventas: equipo, escena, guion, ofertas y análisis." },
-    { id:"curso-restr", nombre:"TikTok sin sustos", texto:"Cómo crecer cumpliendo las normas, leer las alertas de tu cuenta y apelar cuando toca." },
-    { id:"curso-mon", nombre:"Monetiza tu audiencia", texto:"TikTok Shop, regalos, marcas y tus propios productos digitales, paso a paso." }
+    { nombre:"Live que vende", texto:"De cero a tu primer live con ventas: equipo, escena, guion, ofertas y análisis." },
+    { nombre:"IA para tu negocio", texto:"Edita, audita y crea contenido con inteligencia artificial, paso a paso desde el celular." },
+    { nombre:"TikTok sin sustos", texto:"Cómo crecer cumpliendo las normas, leer las alertas de tu cuenta y apelar cuando toca." }
   ]
 };
 </script>
 <script>
-(function(){
-  document.documentElement.classList.add("js");
-  var cur = "COP";
+{
+  const root = document.documentElement;
+  root.classList.add("js");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let cur = "COP";
   try{
-    var saved = localStorage.getItem("saval-cur");
-    if(saved){ cur = saved; }
-    else if(Intl.DateTimeFormat().resolvedOptions().timeZone !== "America/Bogota"){ cur = "USD"; }
+    const saved = localStorage.getItem("saval-cur");
+    if(saved) cur = saved;
+    else if(Intl.DateTimeFormat().resolvedOptions().timeZone !== "America/Bogota") cur = "USD";
   }catch(e){}
 
-  function wa(text){ return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text); }
-  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
-  function money(item, prefix){
-    prefix = prefix || "";
-    if(cur === "USD"){ return "US$" + item[prefix ? "antesUsd" : "usd"]; }
-    return "$" + Number(item[prefix ? "antesCop" : "cop"]).toLocaleString("es-CO");
-  }
-  function priceHTML(item, per){
-    var note = cur === "USD" ? "dólares" : "pesos colombianos";
-    var was = item.antesCop ? ' <s>' + money(item, "antes") + '</s>' : "";
-    return '<div class="amount"><span data-price="' + item.id + '">' + money(item) + '</span>' + was + '<small>' + (per || "pago único") + ' · ' + note + '</small></div>';
-  }
-  function buyBtn(item, label, cls){
-    return '<button type="button" class="btn ' + cls + '" data-buy="' + item.id + '">' + label + ' <span class="arrow" aria-hidden="true">→</span></button>';
-  }
-  function li(arr){ return "<ul>" + arr.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>"; }
+  const wa = t => "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(t);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const cop = n => "$" + Number(n).toLocaleString("es-CO");
+  const C = CATALOGO;
 
-  var byId = {};
-  ["asesorias","planes","productos"].forEach(function(k){ CATALOGO[k].forEach(function(it){ byId[it.id] = it; }); });
+  const byId = {};
+  [C.asesoria, C.planLive, ...C.planes, ...C.productos].forEach(it => byId[it.id] = it);
 
-  function render(){
-    var a = CATALOGO.asesorias.map(function(it, i){
-      return '<article class="ase rise" style="--d:' + i*80 + 'ms"><span class="tag">' + esc(it.tag) + '</span><h3>' + esc(it.nombre) + '</h3><p>' + esc(it.texto) + '</p>' + li(it.incluye) +
-        '<div class="foot-row">' + priceHTML(it) + buyBtn(it, "Reservar", "btn-black") + '</div></article>';
-    }).join("");
-    var p = CATALOGO.planes.map(function(it, i){
-      var cls = it.destacado ? " feat" : (it.oscuro ? " dark" : "");
-      return '<article class="plan rise' + cls + '" style="--d:' + i*80 + 'ms">' + (it.destacado ? '<span class="badge">' + esc(it.destacado) + '</span>' : "") +
-        '<h3>' + esc(it.nombre) + '</h3><p class="for">' + esc(it.para) + '</p>' + li(it.incluye) +
-        '<div class="foot-row">' + priceHTML(it, "al mes") + buyBtn(it, "Empezar", it.oscuro ? "btn-lime" : "btn-black") + '</div></article>';
-    }).join("");
-    var s = CATALOGO.productos.map(function(it, i){
-      if(it.combo){
-        return '<article class="prod combo rise"><div class="cover"><span class="fmt">' + esc(it.formato) + '</span><span class="ct">' + esc(it.nombre) + '</span></div>' +
-          '<div class="prod-body"><p>' + esc(it.texto) + '</p><div class="foot-row">' + priceHTML(it) + buyBtn(it, "Comprar el pack", "btn-lime") + '</div></div></article>';
-      }
-      return '<article class="prod rise" style="--d:' + (i%3)*80 + 'ms"><div class="cover ' + it.color + '"><span class="fmt">' + esc(it.formato) + '</span><span class="ct">' + esc(it.nombre) + '</span></div>' +
-        '<div class="prod-body"><p>' + esc(it.texto) + '</p><div class="foot-row">' + priceHTML(it) + buyBtn(it, "Comprar", "btn-black") + '</div></div></article>';
-    }).join("");
-    var c = CATALOGO.cursos.map(function(it, i){
-      return '<article class="course rise" style="--d:' + i*80 + 'ms"><h3><span class="soon">Próximamente</span>' + esc(it.nombre) + '</h3><p>' + esc(it.texto) + '</p>' +
-        '<a class="btn btn-line btn-sm" target="_blank" rel="noopener" href="' + wa("Hola Saval, quiero estar en la lista del curso \"" + it.nombre + "\".") + '">Avísame</a></article>';
-    }).join("");
-    document.querySelector('[data-list="asesorias"]').innerHTML = a;
-    document.querySelector('[data-list="planes"]').innerHTML = p;
-    document.querySelector('[data-list="productos"]').innerHTML = s;
-    document.querySelector('[data-list="cursos"]').innerHTML = c;
+  function money(it, was){
+    const usd = was ? it.antesUsd : it.usd, c = was ? it.antesCop : it.cop;
+    if(cur === "USD" && usd != null) return "US$" + usd;
+    return cop(c);
   }
-  render();
+  function unit(it, per){
+    const inUsd = cur === "USD" && it.usd != null;
+    let s = (per || "pago único") + " · " + (inUsd ? "dólares" : "pesos colombianos");
+    if(cur === "USD" && it.usd == null) s += " · presencial, solo en Colombia";
+    return s;
+  }
+  const priceHTML = (it, per) =>
+    '<div class="amount"><span data-price="' + it.id + '">' + money(it) + '</span>' +
+    (it.antesCop ? ' <s data-was="' + it.id + '">' + money(it, true) + '</s>' : "") +
+    '<small data-unit="' + it.id + '" data-per="' + (per || "") + '">' + unit(it, per) + '</small></div>';
+  const buyBtn = (it, label, cls) => '<button type="button" class="btn ' + cls + '" data-buy="' + it.id + '">' + label + ' <span class="arrow" aria-hidden="true">→</span></button>';
+  const li = arr => "<ul>" + arr.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>";
 
-  /* currency toggle: update prices in place, keep the rest */
+  /* plans */
+  const L = C.planLive;
+  document.getElementById("plan-live").innerHTML =
+    '<article class="live-plan rise" data-plan="live"><div><span class="tag">' + esc(L.etiqueta) + '</span><h3>' + esc(L.nombre) + '</h3><p style="margin-top:10px;color:#D6D4CE;font-size:16px">' + esc(L.para) + '</p></div>' +
+    li(L.incluye) + '<div class="foot-row">' + priceHTML(L, "1 llamada") + buyBtn(L, "Empezar", "btn-lime") + '</div></article>';
+  document.querySelector('[data-list="planes"]').innerHTML = C.planes.map((it, i) => {
+    const cls = it.destacado ? " feat" : (it.oscuro ? " dark" : "");
+    return '<article class="plan rise' + cls + '" data-plan="' + it.id + '" style="--d:' + i*90 + 'ms"><span class="tag">' + esc(it.etiqueta) + '</span>' +
+      '<h3>' + esc(it.nombre) + '</h3><div class="mode">' + it.modo.map(m => "<span>" + esc(m) + "</span>").join("") + '</div><p class="for">' + esc(it.para) + '</p>' + li(it.incluye) +
+      '<div class="foot-row">' + priceHTML(it, "por el mes") + buyBtn(it, "Empezar", it.oscuro ? "btn-lime" : "btn-black") + '</div></article>';
+  }).join("");
+
+  /* compare table */
+  document.getElementById("cmp").innerHTML = C.comparativa.map(r =>
+    '<tr><th scope="row" style="font-weight:600">' + esc(r[0]) + "</th>" + r.slice(1).map((v, i) =>
+      "<td>" + (v === true ? '<span class="yes" style="transition-delay:' + i*70 + 'ms" aria-label="Incluido">✓</span>' : v === false ? '<span class="no" aria-label="No incluido">–</span>' : esc(v)) + "</td>").join("") + "</tr>").join("");
+
+  /* shop + courses */
+  document.querySelector('[data-list="productos"]').innerHTML = C.productos.map((it, i) => it.combo
+    ? '<article class="prod combo rise"><div class="cover"><span class="fmt">' + esc(it.formato) + '</span><span class="ct">' + esc(it.nombre) + '</span></div><div class="prod-body"><p>' + esc(it.texto) + '</p><div class="foot-row">' + priceHTML(it) + buyBtn(it, "Comprar el pack", "btn-lime") + '</div></div></article>'
+    : '<article class="prod rise" style="--d:' + (i%3)*90 + 'ms"><div class="cover ' + it.color + '"><span class="fmt">' + esc(it.formato) + '</span><span class="ct">' + esc(it.nombre) + '</span></div><div class="prod-body"><p>' + esc(it.texto) + '</p><div class="foot-row">' + priceHTML(it) + buyBtn(it, "Comprar", "btn-black") + '</div></div></article>'
+  ).join("");
+  document.querySelector('[data-list="cursos"]').innerHTML = C.cursos.map((it, i) =>
+    '<article class="course rise" style="--d:' + i*90 + 'ms"><span class="soon">Próximamente</span><h3>' + esc(it.nombre) + '</h3><p>' + esc(it.texto) + '</p>' +
+    '<a class="btn btn-line btn-sm" target="_blank" rel="noopener" href="' + wa('Hola Saval, quiero estar en la lista del curso "' + it.nombre + '".') + '">Avísame</a></article>').join("");
+
+  /* currency */
   function setCur(c){
     cur = c;
     try{ localStorage.setItem("saval-cur", c); }catch(e){}
-    document.querySelectorAll("[data-cur]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-cur") === c)); });
-    Object.keys(byId).forEach(function(id){
-      var it = byId[id], el = document.querySelector('[data-price="' + id + '"]');
-      if(!el) return;
-      el.textContent = money(it);
-      var s = el.parentNode.querySelector("s"); if(s) s.textContent = money(it, "antes");
-      var sm = el.parentNode.querySelector("small"); if(sm) sm.textContent = sm.textContent.replace(/(pesos colombianos|dólares)$/, c === "USD" ? "dólares" : "pesos colombianos");
-    });
+    document.querySelectorAll("[data-cur]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cur === c)));
+    document.querySelectorAll("[data-price]").forEach(el => { const it = byId[el.dataset.price]; if(it) el.textContent = money(it); });
+    document.querySelectorAll("[data-was]").forEach(el => el.textContent = money(byId[el.dataset.was], true));
+    document.querySelectorAll("[data-unit]").forEach(el => { const it = byId[el.dataset.unit]; el.textContent = unit(it, el.dataset.per); });
+    document.querySelectorAll("[data-th]").forEach(el => el.textContent = money(byId[el.dataset.th]));
   }
-  document.querySelectorAll("[data-cur]").forEach(function(b){ b.addEventListener("click", function(){ setCur(b.getAttribute("data-cur")); }); });
+  document.querySelectorAll("[data-cur]").forEach(b => b.addEventListener("click", () => setCur(b.dataset.cur)));
   setCur(cur);
 
   /* WhatsApp links */
-  document.querySelectorAll("[data-wa]").forEach(function(a){ a.href = wa(a.getAttribute("data-wa")); a.target = "_blank"; a.rel = "noopener"; });
+  document.querySelectorAll("[data-wa]").forEach(a => { a.href = wa(a.dataset.wa); a.target = "_blank"; a.rel = "noopener"; });
+
+  /* plan picker */
+  const picks = document.querySelectorAll("[data-pick]");
+  picks.forEach(b => b.addEventListener("click", () => {
+    const on = b.getAttribute("aria-pressed") !== "true";
+    picks.forEach(x => x.setAttribute("aria-pressed", "false"));
+    document.querySelectorAll("[data-plan]").forEach(p => p.classList.remove("match", "dim-o"));
+    if(!on) return;
+    b.setAttribute("aria-pressed", "true");
+    document.querySelectorAll("[data-plan]").forEach(p => p.classList.add(p.dataset.plan === b.dataset.pick ? "match" : "dim-o"));
+    const t = document.querySelector('[data-plan="' + b.dataset.pick + '"]');
+    if(t && innerWidth < 1100) t.scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"center"});
+  }));
 
   /* pay dialog */
-  var dlg = document.getElementById("pay");
-  function fmtBoth(it){ return "$" + Number(it.cop).toLocaleString("es-CO") + " COP · US$" + it.usd; }
-  document.addEventListener("click", function(e){
-    var b = e.target.closest("[data-buy]");
+  const dlg = document.getElementById("pay");
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-buy]");
     if(!b) return;
-    var it = byId[b.getAttribute("data-buy")];
-    var per = CATALOGO.planes.indexOf(it) > -1 ? " al mes" : "";
+    const it = byId[b.dataset.buy];
+    const isPlan = it === L || C.planes.includes(it);
+    const both = cop(it.cop) + " COP" + (it.usd != null ? " · US$" + it.usd : "");
     document.getElementById("pay-name").textContent = it.nombre;
-    document.getElementById("pay-price").textContent = fmtBoth(it) + per;
-    var msg = "Hola Saval, quiero comprar: " + it.nombre + " (" + fmtBoth(it) + per + ").";
+    document.getElementById("pay-price").textContent = both + (isPlan && it !== L ? " · 1 mes" : "");
+    const msg = "Hola Saval, quiero: " + it.nombre + " (" + both + ").";
     document.getElementById("pay-co").href = it.pagoCO || wa(msg + " Pago desde Colombia.");
-    document.getElementById("pay-intl").href = it.pagoIntl || wa(msg + " Pago desde otro país con tarjeta.");
+    const intl = document.getElementById("pay-intl");
+    intl.hidden = it.usd == null;
+    intl.href = it.pagoIntl || wa(msg + " Pago desde otro país con tarjeta.");
     document.getElementById("pay-wa").href = wa(msg + " Tengo una pregunta antes de pagar.");
-    if(typeof dlg.showModal === "function"){ dlg.showModal(); } else { window.open(document.getElementById("pay-wa").href, "_blank"); }
+    if(typeof dlg.showModal === "function") dlg.showModal(); else location.href = document.getElementById("pay-wa").href;
   });
-  dlg.addEventListener("click", function(e){ if(e.target === dlg || e.target.closest("[data-close]")) dlg.close(); });
+  dlg.addEventListener("click", e => { if(e.target === dlg || e.target.closest("[data-close]")) dlg.close(); });
+
+  /* count up + score ring */
+  function tween(d, fn){
+    if(reduce){ fn(1); return; }
+    const t0 = performance.now();
+    const step = t => { const p = Math.min(1, (t - t0) / d); fn(1 - (1 - p) ** 3); if(p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  const countUp = el => { const to = +el.dataset.count; tween(1400, e => el.textContent = Math.round(to * e).toLocaleString("es-CO")); };
+  const ringUp = () => { const r = document.getElementById("ring"), n = document.getElementById("ring-n"); tween(1600, e => { r.style.setProperty("--p", (84 * e).toFixed(1)); n.textContent = (8.4 * e).toFixed(1).replace(".", ","); }); };
 
   /* reveal on scroll */
-  var io = "IntersectionObserver" in window ? new IntersectionObserver(function(es){
-    es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
-  }, {rootMargin:"0px 0px -8% 0px"}) : null;
-  document.querySelectorAll(".rise").forEach(function(el){ io ? io.observe(el) : el.classList.add("in"); });
-  requestAnimationFrame(function(){ document.querySelector(".hero").classList.add("ready"); });
+  const revealer = new IntersectionObserver(es => es.forEach(en => {
+    if(!en.isIntersecting) return;
+    const t = en.target;
+    t.classList.add("in");
+    t.querySelectorAll("[data-count]").forEach(countUp);
+    if(t.querySelector("#ring")) ringUp();
+    revealer.unobserve(t);
+  }), {rootMargin:"0px 0px -10% 0px"});
+  document.querySelectorAll(".rise,.compare,.step").forEach(el => revealer.observe(el));
+  requestAnimationFrame(() => document.querySelector(".hero").classList.add("ready"));
   document.getElementById("year").textContent = new Date().getFullYear();
 
-  /* the live in the hero phone */
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var lines = [["vale.mx","¿hacen envíos a México?"],["andres_co","yo quiero 2 🙌"],["lucia.store","¿lo tienen en negro?"],["sam","acabo de comprar 🔥"],["mafe","¿cuánto dura la oferta?"],["juan.p","listo, pagado con Nequi"],["dani","¿sirve para tienda pequeña?"],["caro_m","otro live mañana porfa"]];
-  var box = document.getElementById("comments"), hearts = document.getElementById("hearts");
-  var n = 0, sold = 47, viewers = 1284;
-  function addComment(){
-    var l = lines[n++ % lines.length];
-    var d = document.createElement("div"); d.className = "cmt new";
-    d.innerHTML = "<b>" + l[0] + "</b>" + l[1];
-    box.appendChild(d);
-    while(box.children.length > 6) box.removeChild(box.firstChild);
+  /* marquee: duplicate content for a seamless loop */
+  const track = document.getElementById("track");
+  track.innerHTML += track.innerHTML;
+  if(reduce) track.style.animation = "none";
+
+  /* rotating word */
+  const rots = document.querySelectorAll(".rot span");
+  let ri = 0;
+  if(!reduce) setInterval(() => {
+    const a = rots[ri]; ri = (ri + 1) % rots.length; const b = rots[ri];
+    a.classList.remove("on"); a.classList.add("out");
+    b.classList.remove("out"); b.classList.add("on");
+    setTimeout(() => a.classList.remove("out"), 650);
+  }, 2400);
+
+  /* nav, progress bar, floating button, parallax */
+  const nav = document.getElementById("nav"), bar = document.getElementById("progress"), fab = document.getElementById("fab"), bigs = document.getElementById("bigs");
+  let lastY = 0, ticking = false;
+  function onScroll(){
+    const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = "scaleX(" + (h > 0 ? y / h : 0) + ")";
+    nav.classList.toggle("solid", y > 40);
+    nav.classList.toggle("hide", y > 600 && y > lastY + 2 && !dlg.open);
+    fab.classList.toggle("show", y > innerHeight * .8);
+    if(!reduce){ const r = bigs.parentNode.getBoundingClientRect(); bigs.style.transform = "translateY(" + (r.top * -0.15).toFixed(1) + "px) rotate(" + (r.top * 0.01).toFixed(2) + "deg)"; }
+    lastY = y; ticking = false;
   }
-  for(var i=0;i<4;i++) addComment();
+  addEventListener("scroll", () => { if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+  onScroll();
+
+  /* gentle tilt on tiles (mouse only) */
+  if(!reduce && matchMedia("(hover:hover) and (pointer:fine)").matches){
+    document.querySelectorAll(".tile").forEach(el => {
+      el.addEventListener("pointermove", e => {
+        const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        el.style.transform = "perspective(900px) rotateX(" + (-y * 4).toFixed(2) + "deg) rotateY(" + (x * 5).toFixed(2) + "deg)";
+      });
+      el.addEventListener("pointerleave", () => el.style.transform = "");
+    });
+  }
+
+  /* the live in the hero phone */
+  const lines = [["vale.mx","¿hacen envíos a México?"],["andres_co","yo quiero 2 🙌"],["lucia.store","¿lo tienen en negro?"],["sam","acabo de comprar 🔥"],["mafe","¿cuánto dura la oferta?"],["juan.p","listo, pagado con Nequi"],["dani","¿sirve para tienda pequeña?"],["caro_m","otro live mañana porfa"]];
+  const box = document.getElementById("comments"), hearts = document.getElementById("hearts");
+  let n = 0, sold = 47, viewers = 1284;
+  function addComment(){
+    const l = lines[n++ % lines.length], d = document.createElement("div"), b = document.createElement("b");
+    d.className = "cmt new"; b.textContent = l[0];
+    d.append(b, l[1]);
+    box.appendChild(d);
+    while(box.children.length > 6) box.firstChild.remove();
+  }
+  for(let i = 0; i < 4; i++) addComment();
   if(!reduce){
-    setInterval(function(){
+    setInterval(() => {
       addComment();
-      if(n % 2 === 0){ sold++; document.getElementById("sold").textContent = sold; }
-      viewers += Math.round(Math.random()*30 - 8);
+      if(n % 2 === 0) document.getElementById("sold").textContent = ++sold;
+      viewers += Math.round(Math.random() * 30 - 8);
       document.getElementById("viewers").textContent = viewers.toLocaleString("es-CO");
     }, 1700);
-    setInterval(function(){
-      var h = document.createElement("span"); h.className = "heart"; h.textContent = ["❤","💚","🔥"][Math.floor(Math.random()*3)];
-      h.style.setProperty("--x", (Math.random()*30 - 15) + "px");
-      hearts.appendChild(h); setTimeout(function(){ h.remove(); }, 2400);
+    setInterval(() => {
+      const h = document.createElement("span");
+      h.className = "heart"; h.textContent = ["❤","💚","🔥"][Math.floor(Math.random() * 3)];
+      h.style.setProperty("--x", (Math.random() * 30 - 15) + "px");
+      hearts.appendChild(h); setTimeout(() => h.remove(), 2400);
     }, 520);
   }
-})();
+}
 </script>
 </body>
 </html>
