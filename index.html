@@ -266,6 +266,13 @@ tbody tr:hover > *{background:#202020}
 .ase-l li{background:rgba(15,15,15,.08);padding:10px 16px;border-radius:999px;font-weight:600;font-size:15px}
 .ase-r{background:var(--black);color:var(--bone);border-radius:32px;padding:32px;display:flex;flex-direction:column;gap:22px;transform:rotate(1.5deg);transition:transform .5s var(--ease)}
 .ase-r:hover{transform:rotate(0)}
+.ase-stack{display:grid;gap:var(--gap)}
+.ase-r.apel{transform:rotate(-1deg);background:var(--ink-2)}
+.ase-r.apel:hover{transform:rotate(0)}
+.ase-r .big{font-size:clamp(52px,5.6vw,96px)}
+.apel-t{font-size:16px;color:#D6D4CE;max-width:40ch}
+.apel-n{font-size:14px;color:#D6D4CE;background:rgba(255,255,255,.06);border-left:3px solid var(--lime);padding:12px 14px;border-radius:10px}
+.apel-n b{color:var(--lime)}
 .ase-r .big{font:900 clamp(60px,7vw,116px)/.82 var(--display);letter-spacing:-0.04em;color:var(--lime);white-space:nowrap}
 .ase-r .big small{display:block;font:600 14px/1.4 var(--text);letter-spacing:0;color:var(--muted);margin-top:12px;white-space:normal}
 .slots{display:flex;gap:8px;flex-wrap:wrap}
@@ -596,15 +603,25 @@ dialog[open]{animation:dlg .4s var(--spring)}
   <section class="sec ase on-lime" id="asesoria" aria-labelledby="ase-title">
     <div class="ase-card">
       <div class="ase-l">
-        <span class="kicker">Asesoría puntual</span>
+        <span class="kicker">Asesoría y apelación</span>
         <h2 class="display rise" id="ase-title">Una llamada,<br>tu duda resuelta.</h2>
-        <p class="rise" style="--d:80ms">Una videollamada con el equipo para resolver lo que te frena hoy: tu primer live, una restricción, cómo usar la IA en tus videos o qué plan te conviene.</p>
+        <p class="rise" style="--d:80ms">Una videollamada con el equipo para resolver lo que te frena hoy: tu primer live, una restricción, cómo usar la IA en tus videos o qué plan te conviene. Si tu cuenta tiene una restricción, también te acompañamos con una apelación específica.</p>
         <ul class="rise" style="--d:160ms"><li>Por videollamada</li><li>Desde Colombia o cualquier país</li><li>Agendas por WhatsApp</li></ul>
       </div>
-      <div class="ase-r rise" style="--d:120ms">
-        <div class="big"><span data-price="asesoria">$45.000</span><small data-unit="asesoria">pesos colombianos · pago único</small></div>
-        <div class="slots" aria-hidden="true"><span>Lun 10:00 a. m.</span><span>Mar 3:00 p. m.</span><span>Jue 6:00 p. m.</span></div>
-        <button type="button" class="btn btn-lime" data-buy="asesoria">Reservar mi asesoría <span class="arrow" aria-hidden="true">→</span></button>
+      <div class="ase-stack">
+        <div class="ase-r rise" style="--d:120ms">
+          <span class="tag">Asesoría</span>
+          <div class="big"><span data-price="asesoria">$45.000</span><small data-unit="asesoria">pesos colombianos · pago único</small></div>
+          <div class="slots" aria-hidden="true"><span>Lun 10:00 a. m.</span><span>Mar 3:00 p. m.</span><span>Jue 6:00 p. m.</span></div>
+          <button type="button" class="btn btn-lime" data-buy="asesoria">Reservar mi asesoría <span class="arrow" aria-hidden="true">→</span></button>
+        </div>
+        <div class="ase-r apel rise" style="--d:200ms">
+          <span class="tag">Apelación específica</span>
+          <p class="apel-t">Revisamos tu caso puntual y te guiamos paso a paso para presentar la apelación en TikTok.</p>
+          <div class="big"><span data-price="apelacion">$100.000</span><small data-unit="apelacion">pesos colombianos · pago único</small></div>
+          <p class="apel-n"><b>Importante:</b> no recuperamos cuentas. Todo depende de la aplicación, pero te enseñamos todas las herramientas para hacerlo bien.</p>
+          <button type="button" class="btn btn-lime" data-buy="apelacion">Quiero mi apelación <span class="arrow" aria-hidden="true">→</span></button>
+        </div>
       </div>
     </div>
   </section>
@@ -668,6 +685,7 @@ dialog[open]{animation:dlg .4s var(--spring)}
     <div class="faq-list">
       <details><summary>¿Cuál plan me conviene? <span class="sign" aria-hidden="true">+</span></summary><p>Si solo quieres arrancar en Live, Plan Live (1 llamada). Si quieres aprender desde donde estés, Arranque (virtual). Si quieres que vayamos a tu tienda, Crecimiento (4 visitas). Si quieres que lo instalemos todo y estemos más presentes, Socio Total (8 visitas).</p></details>
       <details><summary>¿Los planes presenciales son en cualquier ciudad? <span class="sign" aria-hidden="true">+</span></summary><p>Crecimiento y Socio Total incluyen visitas a tu tienda. Escríbenos con tu ciudad y te confirmamos si llegamos. Live, Arranque y la asesoría son 100% virtuales y funcionan desde cualquier país.</p></details>
+      <details><summary>¿Ustedes recuperan cuentas restringidas o bloqueadas? <span class="sign" aria-hidden="true">+</span></summary><p>No recuperamos cuentas. Todo depende de la aplicación, que es la que decide. Lo que sí hacemos es enseñarte todas las herramientas: cómo leer la restricción, cómo presentar la apelación y cómo ajustar tu contenido para que no se repita.</p></details>
       <details><summary>¿Me garantizan que no me van a restringir la cuenta? <span class="sign" aria-hidden="true">+</span></summary><p>Nadie puede garantizar eso, porque la decisión final es de TikTok. Lo que hacemos es explicarte las reglas, revisar tu contenido y acompañarte para que el riesgo sea mucho menor.</p></details>
       <details><summary>¿Puedo pagar desde fuera de Colombia? <span class="sign" aria-hidden="true">+</span></summary><p>Sí. En el botón de compra elige "Pago desde otro país" y paga con tu tarjeta Visa, Mastercard o American Express, o con PayPal. Puedes ver los precios en dólares con el botón USD de arriba.</p></details>
       <details><summary>¿Cómo recibo las guías después de pagar? <span class="sign" aria-hidden="true">+</span></summary><p>Apenas se confirma el pago te llega el enlace de descarga. Si pagas por transferencia, mándanos el comprobante por WhatsApp y te lo enviamos ahí mismo.</p></details>
@@ -716,7 +734,7 @@ dialog[open]{animation:dlg .4s var(--spring)}
 <script>
 /* =====================================================================
    CATÁLOGO · Edita aquí precios, textos y links de pago.
-   - cop: precio en pesos. usd: precio en dólares (null = solo Colombia).
+   - cop: precio en pesos. usd: precio en dólares (más alto que en pesos). wa: mensaje de WhatsApp.
    - pagoCO: link de pago de Wompi (Colombia).
    - pagoIntl: link para tarjeta internacional (Wompi, PayPal o Hotmart).
    Si un link está vacío (""), el botón abre WhatsApp con el pedido.
@@ -724,26 +742,28 @@ dialog[open]{animation:dlg .4s var(--spring)}
 var WA_NUMBER = "573136992754";
 
 var CATALOGO = {
-  asesoria: { id:"asesoria", nombre:"Asesoría puntual", cop:45000, usd:20, pagoCO:"", pagoIntl:"" },
+  asesoria: { id:"asesoria", nombre:"Asesoría puntual", wa:"Hola Saval, vi la asesoría y me interesa.", cop:45000, usd:20, pagoCO:"", pagoIntl:"" },
 
-  planLive: { id:"live", etiqueta:"Solo Live", nombre:"Plan Live",
+  apelacion: { id:"apelacion", nombre:"Apelación específica", wa:"Hola Saval, vi la apelación específica y me interesa.", cop:100000, usd:35, pagoCO:"", pagoIntl:"" },
+
+  planLive: { id:"live", etiqueta:"Solo Live", nombre:"Plan Live", wa:"Hola Saval, vi el Plan Live y me interesa.",
     para:"Para el negocio que solo quiere arrancar en TikTok Live.",
     incluye:["1 reunión virtual","TikTok Live y restricciones explicadas","Plan de acción para tu negocio","Acompañamiento en restricciones en tus primeros lives"],
-    cop:365000, usd:95, pagoCO:"", pagoIntl:"" },
+    cop:365000, usd:120, pagoCO:"", pagoIntl:"" },
 
   planes: [
-    { id:"arranque", etiqueta:"Plan 1", nombre:"Arranque", modo:["Virtual","1 mes"],
+    { id:"arranque", etiqueta:"Plan 1", nombre:"Arranque", wa:"Hola Saval, vi el Plan Arranque y me interesa.", modo:["Virtual","1 mes"],
       para:"Asesoría 100% virtual para aprender a usar la IA y entrar a TikTok Live con bases claras.",
       incluye:["Edición de videos con IA","Auditoría de tus publicaciones con IA","TikTok Live: estrategia de transmisión","Restricciones de TikTok y cómo evitarlas","Asesoría virtual donde te explicamos todo"],
-      cop:599000, usd:155, pagoCO:"", pagoIntl:"" },
-    { id:"crecimiento", etiqueta:"Plan 2 · El más completo", nombre:"Crecimiento", destacado:true, modo:["Presencial","4 visitas"],
+      cop:599000, usd:199, pagoCO:"", pagoIntl:"" },
+    { id:"crecimiento", etiqueta:"Plan 2 · El más completo", nombre:"Crecimiento", wa:"Hola Saval, vi el Plan Crecimiento y me interesa.", destacado:true, modo:["Presencial","4 visitas"],
       para:"Todo el Plan 1, ahora presencial: un mes de acompañamiento en tu negocio, más herramientas automáticas.",
       incluye:["Todo el Plan Arranque, presencial","4 visitas a tu tienda durante el mes","Herramienta automática que evalúa tu contenido: qué está bien, qué está mal y cómo mejorar cada reel","Herramienta que crea carruseles automáticamente","Acompañamiento en 5 videos"],
-      cop:1000000, usd:null, pagoCO:"", pagoIntl:"" },
-    { id:"socio", etiqueta:"Plan 3", nombre:"Socio Total", oscuro:true, modo:["Presencial","8 visitas"],
+      cop:1000000, usd:390, pagoCO:"", pagoIntl:"" },
+    { id:"socio", etiqueta:"Plan 3", nombre:"Socio Total", wa:"Hola Saval, vi el Plan Socio Total y me interesa.", oscuro:true, modo:["Presencial","8 visitas"],
       para:"Nosotros instalamos todo en tu negocio. Tú no tocas nada técnico.",
       incluye:["Todo el Plan Crecimiento","8 visitas a tu tienda durante el mes","Instalación completa por nuestra cuenta: herramientas, cuentas y configuración","8 videos (en vez de 5)","Soporte en TikTok y restricciones","Perfiles de respaldo para que nunca te quedes sin transmitir"],
-      cop:2000000, usd:null, pagoCO:"", pagoIntl:"" }
+      cop:2000000, usd:750, pagoCO:"", pagoIntl:"" }
   ],
 
   /* Tabla comparativa: [Live, Arranque, Crecimiento, Socio Total]. true = incluido, false = no, o un texto. */
@@ -809,7 +829,7 @@ var CATALOGO = {
   const C = CATALOGO;
 
   const byId = {};
-  [C.asesoria, C.planLive, ...C.planes, ...C.productos].forEach(it => byId[it.id] = it);
+  [C.asesoria, C.apelacion, C.planLive, ...C.planes, ...C.productos].forEach(it => byId[it.id] = it);
 
   function money(it, was){
     const usd = was ? it.antesUsd : it.usd, c = was ? it.antesCop : it.cop;
@@ -894,12 +914,12 @@ var CATALOGO = {
     const both = cop(it.cop) + " COP" + (it.usd != null ? " · US$" + it.usd : "");
     document.getElementById("pay-name").textContent = it.nombre;
     document.getElementById("pay-price").textContent = both + (isPlan && it !== L ? " · 1 mes" : "");
-    const msg = "Hola Saval, quiero: " + it.nombre + " (" + both + ").";
-    document.getElementById("pay-co").href = it.pagoCO || wa(msg + " Pago desde Colombia.");
+    const msg = it.wa || ('Hola Saval, vi "' + it.nombre + '" y me interesa.');
+    document.getElementById("pay-co").href = it.pagoCO || wa(msg + " Pagaría desde Colombia (" + cop(it.cop) + ").");
     const intl = document.getElementById("pay-intl");
     intl.hidden = it.usd == null;
-    intl.href = it.pagoIntl || wa(msg + " Pago desde otro país con tarjeta.");
-    document.getElementById("pay-wa").href = wa(msg + " Tengo una pregunta antes de pagar.");
+    intl.href = it.pagoIntl || wa(msg + " Pagaría desde otro país (US$" + it.usd + ").");
+    document.getElementById("pay-wa").href = wa(msg);
     if(typeof dlg.showModal === "function") dlg.showModal(); else location.href = document.getElementById("pay-wa").href;
   });
   dlg.addEventListener("click", e => { if(e.target === dlg || e.target.closest("[data-close]")) dlg.close(); });
